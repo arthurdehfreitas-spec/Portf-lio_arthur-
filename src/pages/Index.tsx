@@ -29,7 +29,7 @@ interface CinemaSlate {
 // CENA 01 — SOBRE MIM           (Page 2, 18.6s ArthurBioReel)
 // CENA 02 — O QUE EU FAÇO       (Page 3, 30.0s 5 x 6s specialties)
 // CENA 03 — PROJETOS            (Page 4, 18.0s intro hold + 8-card parallax panorama)
-// CENA 04 — FERRAMENTAS         (Page 5, 15.5s invisible-mouse clockwise spotlight across 10 logos)
+// CENA 04 — FERRAMENTAS         (Page 5, 16.5s invisible-mouse clockwise spotlight across 11 logos)
 // CENA 05 — CERTIFICADOS        (Page 6, 28.0s 10 x 2.8s interactive layered certificate deck)
 // CENA 06 — CONTATO             (Page 7, closing credits & contact)
 const SLATE_PRE_PAN_MS = 820;
@@ -41,7 +41,7 @@ const CURTAIN_OPEN_OFFSET_MS = 2_380;
 const PAGE2_DWELL_MS = 18_600;
 const PAGE3_DWELL_MS = 30_000;
 const PAGE4_DWELL_MS = 18_000;
-const PAGE5_DWELL_MS = 15_500;
+const PAGE5_DWELL_MS = 16_500;
 const PAGE6_DWELL_MS = 28_000;
 
 interface CinemaTransition {

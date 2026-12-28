@@ -149,9 +149,9 @@ export const TOOL_TILES: ToolTile[] = [
     name: 'Canva',
     logoSrc: '/logos/canva.svg',
     imgClassName: 'p-3 sm:p-3.5',
-    left: '27%',
+    left: '22%',
     top: '76%',
-    size: 'lg',
+    size: 'md',
     depth: 1.0,
     driftX: 10,
     driftY: -9,
@@ -165,7 +165,7 @@ export const TOOL_TILES: ToolTile[] = [
     name: 'Affinity',
     logoSrc: '/logos/affinity.svg',
     imgClassName: 'p-3.5 sm:p-4',
-    left: '50%',
+    left: '41%',
     top: '77%',
     size: 'md',
     depth: 0.8,
@@ -176,12 +176,28 @@ export const TOOL_TILES: ToolTile[] = [
     delay: 0.45,
   },
   {
-    id: 'power-bi',
+    id: 'html5',
     number: '10',
+    name: 'HTML5',
+    logoSrc: '/logos/html5.svg',
+    imgClassName: 'p-3.5 sm:p-4',
+    left: '60%',
+    top: '77%',
+    size: 'md',
+    depth: 0.95,
+    driftX: 9,
+    driftY: -9,
+    rotate: 2.1,
+    duration: 7.6,
+    delay: 0.35,
+  },
+  {
+    id: 'power-bi',
+    number: '11',
     name: 'Power BI',
     logoSrc: '/logos/power-bi.svg',
     imgClassName: 'p-4 sm:p-[18px]',
-    left: '71%',
+    left: '77%',
     top: '74%',
     size: 'md',
     depth: 1.15,
@@ -202,13 +218,14 @@ const CINEMA_ORBIT_ORDER = [
   'antigravity',
   'meta-ads',
   'power-bi',
+  'html5',
   'affinity',
   'canva',
   'google-ads',
 ] as const;
 
 const CINEMA_INITIAL_BREATH_MS = 800;
-const CINEMA_STEP_MS = 1_400;
+const CINEMA_STEP_MS = 1_350;
 
 const SIZE_CLASSES: Record<ToolTile['size'], string> = {
   sm: 'w-16 h-16 sm:w-[70px] sm:h-[70px] md:w-[78px] md:h-[78px] rounded-2xl',
