@@ -80,6 +80,8 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
     leftBaseVw: 108,
     topPct: '42%',
     imageSrc: '/projects/rotary-club-tupa-capa.jpg',
+    footnote:
+      'Animação 3D produzida com Google Flow para o Rotary Club Tupã e exibida em todos os postos de saúde da cidade.',
   },
   {
     id: 'projeto-02',
@@ -551,19 +553,26 @@ export default function FourthPage({
                 alt={expandedProject.title}
                 className="w-full max-h-[78vh] object-contain rounded-xl border border-white/10"
               />
-              <div className="w-full mt-4 flex items-center justify-between text-white/70">
-                <div>
-                  <span className="text-[10px] tracking-[0.22em] uppercase text-white/40 mr-3">
-                    {expandedProject.number}
-                  </span>
-                  <span className="font-display text-2xl tracking-tight text-white">
-                    {expandedProject.title}
-                  </span>
+              <div className="w-full mt-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 text-white/70">
+                <div className="max-w-2xl">
+                  <div>
+                    <span className="text-[10px] tracking-[0.22em] uppercase text-white/40 mr-3">
+                      {expandedProject.number}
+                    </span>
+                    <span className="font-display text-2xl tracking-tight text-white">
+                      {expandedProject.title}
+                    </span>
+                  </div>
+                  {expandedProject.footnote && (
+                    <p className="mt-1.5 text-xs sm:text-sm font-light leading-relaxed text-white/60">
+                      {expandedProject.footnote}
+                    </p>
+                  )}
                 </div>
                 <button
                   type="button"
                   onClick={() => setExpandedProject(null)}
-                  className="text-[11px] tracking-[0.22em] uppercase text-white/60 hover:text-white transition-colors"
+                  className="self-start text-[11px] tracking-[0.22em] uppercase text-white/60 hover:text-white transition-colors shrink-0"
                 >
                   Fechar ×
                 </button>
