@@ -110,7 +110,7 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
     topPct: '13%',
     videoSrc: '/projects/ferramentas-tecnologia-motion.mp4',
     footnote:
-      'Criativo animado para redes sociais com carrossel contínuo de ferramentas em loop.',
+      'Criativo animado para redes sociais produzido com Google Flow e Canva, com carrossel contínuo de ferramentas em loop.',
   },
   {
     id: 'projeto-04',
