@@ -71,14 +71,15 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
   {
     id: 'projeto-01',
     number: '01',
-    title: 'Projeto 01',
-    category: 'Branding · Campanha',
+    title: 'Rotary Club Tupã · Kaingangs',
+    category: 'Animação 3D · Vídeo',
     year: '2026',
-    aspectClass: 'aspect-[4/5]',
-    widthClass: 'w-[120px] sm:w-[132px] md:w-[140px] lg:w-[158px]',
+    aspectClass: 'aspect-video',
+    widthClass: 'w-[228px] sm:w-[258px] md:w-[288px] lg:w-[324px]',
     depth: 'mid',
     leftBaseVw: 108,
-    topPct: '24%',
+    topPct: '42%',
+    imageSrc: '/projects/rotary-club-tupa-capa.jpg',
   },
   {
     id: 'projeto-02',
@@ -205,11 +206,12 @@ function ParallaxProjectCard({
 
   const y = useTransform([entryY, pointerY], ([ey, py]: number[]) => ey + py);
 
+  const baseRestOpacity = project.imageSrc ? 1 : cfg.restOpacity;
   const computedOpacity = hasAnyHover
     ? isHovered
       ? 1
-      : Math.max(0.28, cfg.restOpacity * 0.52)
-    : cfg.restOpacity;
+      : Math.max(0.28, baseRestOpacity * 0.52)
+    : baseRestOpacity;
 
   return (
     <motion.div
