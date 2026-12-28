@@ -1,0 +1,8 @@
+node_modules
+dist
+.vercel
+.reanimate
+.agents
+.env
+.env.*
+*.log

@@ -1,0 +1,241 @@
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useInView } from 'framer-motion';
+
+interface Scene {
+  id: string;
+  durationMs: number;
+}
+
+const SCENES: Scene[] = [
+  { id: 'name', durationMs: 3400 },
+  { id: 'age', durationMs: 3400 },
+  { id: 'electronics', durationMs: 3800 },
+  { id: 'electrotechnics', durationMs: 3800 },
+  { id: 'ifsp', durationMs: 4000 },
+];
+
+const TOTAL_DURATION_MS = SCENES.reduce((acc, s) => acc + s.durationMs, 0);
+const FLUID_EASE = [0.22, 1, 0.36, 1] as const;
+
+function getSceneAt(elapsedMs: number): number {
+  let cursor = 0;
+  for (let i = 0; i < SCENES.length; i++) {
+    cursor += SCENES[i].durationMs;
+    if (elapsedMs < cursor) return i;
+  }
+  return SCENES.length - 1;
+}
+
+interface ArthurBioReelProps {
+  paused?: boolean;
+  resetKey?: number;
+}
+
+export default function ArthurBioReel({
+  paused = false,
+  resetKey = 0,
+}: ArthurBioReelProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const isInView = useInView(containerRef, { amount: 0.35 });
+  const [elapsedMs, setElapsedMs] = useState(0);
+  const lastFrameRef = useRef<number | null>(null);
+
+  // Start cleanly from the beginning when arriving on Page 2 or when Movie Mode restarts it
+  useEffect(() => {
+    if (isInView || resetKey > 0) {
+      setElapsedMs(0);
+      lastFrameRef.current = null;
+    }
+  }, [isInView, resetKey]);
+
+  useEffect(() => {
+    if (paused) {
+      lastFrameRef.current = null;
+      return;
+    }
+
+    let rafId = 0;
+    const tick = (now: number) => {
+      if (lastFrameRef.current === null) {
+        lastFrameRef.current = now;
+      }
+      const delta = Math.min(100, now - lastFrameRef.current);
+      lastFrameRef.current = now;
+
+      setElapsedMs((prev) => (prev + delta) % TOTAL_DURATION_MS);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [paused]);
+
+  const activeIndex = getSceneAt(elapsedMs);
+  const activeScene = SCENES[activeIndex].id;
+
+  return (
+    <div
+      ref={containerRef}
+      role="region"
+      aria-label="Vídeo de apresentação de Arthur"
+      className="relative w-full max-w-[680px] sm:max-w-[740px] md:max-w-[800px] lg:max-w-[860px] aspect-[16/10] max-h-[82vh] rounded-2xl overflow-hidden bg-[#fafafa] text-[#0a0a0a] select-none"
+    >
+      {/* Subtle top-left editorial label */}
+      <div className="absolute top-6 left-7 z-20 text-[10px] tracking-[0.22em] uppercase text-[#0a0a0a]/45 font-medium">
+        Sobre mim
+      </div>
+
+      {/* Main kinetic typography stage (plays continuously in loop) */}
+      <div className="relative z-10 w-full h-full flex items-center justify-center px-10 sm:px-14">
+        <AnimatePresence mode="wait">
+          {activeScene === 'name' && (
+            <motion.div
+              key="name"
+              initial={{ opacity: 0, y: 14, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, y: -12, filter: 'blur(8px)' }}
+              transition={{ duration: 0.65, ease: FLUID_EASE }}
+              className="flex flex-col items-center text-center"
+            >
+              <span className="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-[#0a0a0a]/55 mb-3 font-medium">
+                Olá, meu nome é
+              </span>
+              <h2 className="font-display text-[clamp(4.2rem,9vw,6.8rem)] leading-none tracking-tight text-[#0a0a0a]">
+                ARTHUR
+              </h2>
+              <motion.div
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.9, delay: 0.25, ease: FLUID_EASE }}
+                className="w-12 h-px bg-[#0a0a0a]/40 mt-5 origin-center"
+              />
+            </motion.div>
+          )}
+
+          {activeScene === 'age' && (
+            <motion.div
+              key="age"
+              initial={{ opacity: 0, y: 14, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, y: -12, filter: 'blur(8px)' }}
+              transition={{ duration: 0.65, ease: FLUID_EASE }}
+              className="flex flex-col items-center text-center"
+            >
+              <span className="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-[#0a0a0a]/55 mb-2 font-medium">
+                Tenho
+              </span>
+              <h2 className="font-display text-[clamp(4rem,8.5vw,6.4rem)] leading-none tracking-tight text-[#0a0a0a]">
+                19 ANOS
+              </h2>
+            </motion.div>
+          )}
+
+          {activeScene === 'electronics' && (
+            <motion.div
+              key="electronics"
+              initial={{ opacity: 0, y: 14, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, y: -12, filter: 'blur(8px)' }}
+              transition={{ duration: 0.65, ease: FLUID_EASE }}
+              className="flex flex-col items-center text-center"
+            >
+              {/* Minimalist animated circuit trace motif */}
+              <svg
+                viewBox="0 0 120 20"
+                fill="none"
+                className="w-24 h-4 mb-4 text-[#0a0a0a]"
+                aria-hidden="true"
+              >
+                <motion.path
+                  d="M 4 10 H 34 L 44 3 H 76 L 86 10 H 116"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0, opacity: 0.3 }}
+                  animate={{ pathLength: 1, opacity: 0.7 }}
+                  transition={{ duration: 1.1, ease: FLUID_EASE }}
+                />
+                <circle cx="4" cy="10" r="2" fill="currentColor" fillOpacity="0.65" />
+                <circle cx="116" cy="10" r="2" fill="currentColor" fillOpacity="0.65" />
+              </svg>
+              <span className="text-[11px] sm:text-xs tracking-[0.26em] uppercase text-[#0a0a0a]/55 mb-2 font-medium">
+                Formado em
+              </span>
+              <h2 className="font-display text-[clamp(2.8rem,5.8vw,4.5rem)] leading-[0.98] tracking-tight text-[#0a0a0a]">
+                TÉCNICO EM
+                <br />
+                ELETRÔNICA
+              </h2>
+            </motion.div>
+          )}
+
+          {activeScene === 'electrotechnics' && (
+            <motion.div
+              key="electrotechnics"
+              initial={{ opacity: 0, y: 14, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, y: -12, filter: 'blur(8px)' }}
+              transition={{ duration: 0.65, ease: FLUID_EASE }}
+              className="flex flex-col items-center text-center"
+            >
+              {/* Minimalist animated waveform / energy line */}
+              <svg
+                viewBox="0 0 120 22"
+                fill="none"
+                className="w-24 h-4 mb-4 text-[#0a0a0a]"
+                aria-hidden="true"
+              >
+                <motion.path
+                  d="M 4 11 Q 18 2, 32 11 T 60 11 T 88 11 T 116 11"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0, opacity: 0.3 }}
+                  animate={{ pathLength: 1, opacity: 0.7 }}
+                  transition={{ duration: 1.1, ease: FLUID_EASE }}
+                />
+              </svg>
+              <span className="text-[11px] sm:text-xs tracking-[0.26em] uppercase text-[#0a0a0a]/55 mb-2 font-medium">
+                E também em
+              </span>
+              <h2 className="font-display text-[clamp(2.8rem,5.8vw,4.5rem)] leading-[0.98] tracking-tight text-[#0a0a0a]">
+                TÉCNICO EM
+                <br />
+                ELETROTÉCNICA
+              </h2>
+            </motion.div>
+          )}
+
+          {activeScene === 'ifsp' && (
+            <motion.div
+              key="ifsp"
+              initial={{ opacity: 0, y: 14, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, y: -12, filter: 'blur(8px)' }}
+              transition={{ duration: 0.65, ease: FLUID_EASE }}
+              className="flex flex-col items-center text-center"
+            >
+              <span className="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-[#0a0a0a]/55 mb-2.5 font-medium">
+                Pelo
+              </span>
+              <h2 className="font-display text-[clamp(2.6rem,5.5vw,4.3rem)] leading-[0.98] tracking-tight text-[#0a0a0a]">
+                INSTITUTO FEDERAL
+                <br />
+                DE TUPÃ
+              </h2>
+              <motion.div
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.85, delay: 0.2, ease: FLUID_EASE }}
+                className="w-10 h-px bg-[#0a0a0a]/35 my-4 origin-center"
+              />
+              <span className="text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-[#0a0a0a]/50">
+                IFSP · Câmpus Tupã
+              </span>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
