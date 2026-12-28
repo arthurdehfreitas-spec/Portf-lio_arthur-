@@ -29,6 +29,8 @@ export interface ProjectSlot {
   /** Optional editorial caption shown beneath hero frames */
   footnote?: string;
   imageSrc?: string;
+  /** Optional looping motion video displayed directly inside the card & lightbox */
+  videoSrc?: string;
 }
 
 const FLUID_EASE = [0.22, 1, 0.36, 1] as const;
@@ -98,14 +100,17 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
   {
     id: 'projeto-03',
     number: '03',
-    title: 'Projeto 03',
-    category: 'Direção Criativa',
+    title: 'Ferramentas de Tecnologia',
+    category: 'Motion · Social Media',
     year: '2026',
-    aspectClass: 'aspect-[10/11]',
-    widthClass: 'w-[190px] sm:w-[214px] md:w-[232px] lg:w-[262px]',
+    aspectClass: 'aspect-[4/5]',
+    widthClass: 'w-[194px] sm:w-[214px] md:w-[234px] lg:w-[260px]',
     depth: 'front',
     leftBaseVw: 180,
-    topPct: '17%',
+    topPct: '13%',
+    videoSrc: '/projects/ferramentas-tecnologia-motion.mp4',
+    footnote:
+      'Criativo animado para redes sociais com carrossel contínuo de ferramentas em loop.',
   },
   {
     id: 'projeto-04',
@@ -208,7 +213,8 @@ function ParallaxProjectCard({
 
   const y = useTransform([entryY, pointerY], ([ey, py]: number[]) => ey + py);
 
-  const baseRestOpacity = project.imageSrc ? 1 : cfg.restOpacity;
+  const hasMedia = Boolean(project.imageSrc || project.videoSrc);
+  const baseRestOpacity = hasMedia ? 1 : cfg.restOpacity;
   const computedOpacity = hasAnyHover
     ? isHovered
       ? 1
@@ -256,7 +262,17 @@ function ParallaxProjectCard({
                 : 'bg-[#111113] border border-white/12'
           }`}
         >
-          {project.imageSrc ? (
+          {project.videoSrc ? (
+            <video
+              src={project.videoSrc}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] pointer-events-none select-none"
+            />
+          ) : project.imageSrc ? (
             <img
               src={project.imageSrc}
               alt={project.title}
@@ -521,7 +537,7 @@ export default function FourthPage({
               if (dragMovedRef.current) return;
               cinemaActiveRef.current = false;
               onUserInteract?.();
-              if (project.imageSrc) {
+              if (project.imageSrc || project.videoSrc) {
                 setExpandedProject(project);
               }
             }}
@@ -529,9 +545,9 @@ export default function FourthPage({
         ))}
       </div>
 
-      {/* Lightbox modal when a project with an image is clicked */}
+      {/* Lightbox modal when a project with an image or video is clicked */}
       <AnimatePresence>
-        {expandedProject && expandedProject.imageSrc && (
+        {expandedProject && (expandedProject.imageSrc || expandedProject.videoSrc) && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -548,11 +564,23 @@ export default function FourthPage({
               onClick={(e) => e.stopPropagation()}
               className="relative max-w-5xl w-full flex flex-col items-center cursor-default"
             >
-              <img
-                src={expandedProject.imageSrc}
-                alt={expandedProject.title}
-                className="w-full max-h-[78vh] object-contain rounded-xl border border-white/10"
-              />
+              {expandedProject.videoSrc ? (
+                <video
+                  src={expandedProject.videoSrc}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  controls
+                  className="max-h-[78vh] max-w-full object-contain rounded-xl border border-white/10"
+                />
+              ) : (
+                <img
+                  src={expandedProject.imageSrc}
+                  alt={expandedProject.title}
+                  className="w-full max-h-[78vh] object-contain rounded-xl border border-white/10"
+                />
+              )}
               <div className="w-full mt-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 text-white/70">
                 <div className="max-w-2xl">
                   <div>
