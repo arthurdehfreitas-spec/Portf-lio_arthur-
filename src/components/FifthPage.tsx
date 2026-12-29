@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import type { MouseEvent, RefObject } from 'react';
 import {
   AnimatePresence,
@@ -51,7 +51,7 @@ export const TOOL_TILES: ToolTile[] = [
     id: 'google-flow',
     number: '02',
     name: 'Google Flow',
-    logoSrc: '/logos/google-flow.png',
+    logoSrc: '/logos/google-flow.webp',
     imgClassName: 'p-3 sm:p-3.5 mix-blend-lighten',
     left: '28%',
     top: '17%',
@@ -239,18 +239,20 @@ interface FloatingTileProps {
   mouseY: ReturnType<typeof useSpring>;
   isHovered: boolean;
   hasAnyHover: boolean;
+  isSectionInView: boolean;
   reducedMotion: boolean;
   onHoverStart: () => void;
   onHoverEnd: () => void;
   onSelect: () => void;
 }
 
-function FloatingTile({
+const FloatingTile = memo(function FloatingTile({
   tile,
   mouseX,
   mouseY,
   isHovered,
   hasAnyHover,
+  isSectionInView,
   reducedMotion,
   onHoverStart,
   onHoverEnd,
@@ -271,20 +273,24 @@ function FloatingTile({
     >
       <motion.div
         animate={
-          reducedMotion
-            ? undefined
+          reducedMotion || !isSectionInView
+            ? { x: 0, y: 0, rotate: 0 }
             : {
                 x: [0, tile.driftX, -tile.driftX * 0.45, 0],
                 y: [0, tile.driftY, -tile.driftY * 0.65, 0],
                 rotate: [-tile.rotate, tile.rotate, -tile.rotate * 0.5, -tile.rotate],
               }
         }
-        transition={{
-          duration: tile.duration,
-          delay: tile.delay,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
+        transition={
+          reducedMotion || !isSectionInView
+            ? { duration: 0.3 }
+            : {
+                duration: tile.duration,
+                delay: tile.delay,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }
+        }
         className="relative"
       >
         <motion.button
@@ -307,6 +313,10 @@ function FloatingTile({
           <img
             src={tile.logoSrc}
             alt={tile.name}
+            width={64}
+            height={64}
+            loading="lazy"
+            decoding="async"
             draggable={false}
             className={`w-full h-full object-contain pointer-events-none select-none transition-transform duration-300 ${
               tile.imgClassName ?? 'p-3.5 sm:p-4'
@@ -316,7 +326,7 @@ function FloatingTile({
       </motion.div>
     </motion.div>
   );
-}
+});
 
 interface FifthPageProps {
   scrollContainerRef: RefObject<HTMLDivElement | null>;
@@ -325,13 +335,14 @@ interface FifthPageProps {
   onUserInteract?: () => void;
 }
 
-export default function FifthPage({
+function FifthPage({
   scrollContainerRef,
   isCinemaPlaying = false,
   resetKey = 0,
   onUserInteract,
 }: FifthPageProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const isSectionNear = useInView(sectionRef, { amount: 0.05 });
   const isInView = useInView(sectionRef, { amount: 0.45 });
   const reducedMotion = Boolean(useReducedMotion());
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -457,6 +468,7 @@ export default function FifthPage({
             mouseY={mouseY}
             isHovered={activeId === tile.id}
             hasAnyHover={activeId !== null}
+            isSectionInView={isSectionNear}
             reducedMotion={reducedMotion}
             onHoverStart={() => setHoveredId(tile.id)}
             onHoverEnd={() => setHoveredId((prev) => (prev === tile.id ? null : prev))}
@@ -467,3 +479,5 @@ export default function FifthPage({
     </section>
   );
 }
+
+export default memo(FifthPage);

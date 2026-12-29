@@ -7,4 +7,31 @@ export default defineConfig({
     host: '127.0.0.1',
     port: 5173,
   },
+  build: {
+    target: 'es2020',
+    cssCodeSplit: true,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return;
+          if (
+            id.includes('/react-dom/') ||
+            id.includes('/react/') ||
+            id.includes('/scheduler/') ||
+            id.includes('\\react-dom\\') ||
+            id.includes('\\react\\') ||
+            id.includes('\\scheduler\\')
+          ) {
+            return 'react-vendor';
+          }
+          if (id.includes('framer-motion') || id.includes('motion-dom') || id.includes('motion-utils')) {
+            return 'framer-motion';
+          }
+          if (id.includes('gsap')) {
+            return 'gsap';
+          }
+        },
+      },
+    },
+  },
 });

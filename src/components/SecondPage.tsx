@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import type { RefObject } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import ArthurBioReel from './ArthurBioReel';
@@ -8,7 +9,7 @@ interface SecondPageProps {
   resetKey?: number;
 }
 
-export default function SecondPage({
+function SecondPage({
   scrollContainerRef,
   paused = false,
   resetKey = 0,
@@ -45,3 +46,5 @@ export default function SecondPage({
     </section>
   );
 }
+
+export default memo(SecondPage);

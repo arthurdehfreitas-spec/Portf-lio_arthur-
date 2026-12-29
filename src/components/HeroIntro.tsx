@@ -204,25 +204,25 @@ export default function HeroIntro({ onRevealHero, onComplete }: HeroIntroProps) 
               onClick={() => handleEnter(true)}
               className="group inline-flex items-center gap-4 pl-5 pr-7 py-3.5 rounded-full border border-white/25 bg-white/[0.04] hover:bg-white hover:border-white text-white hover:text-[#0a0a0a] transition-all duration-300"
             >
-              {/* Animated minimalist 3-bar sound icon */}
+              {/* Animated minimalist 3-bar sound icon (GPU scaleY, zero layout recalc) */}
               <span
                 aria-hidden="true"
                 className="flex items-end justify-center gap-[3px] h-3.5 w-4"
               >
                 <motion.span
-                  animate={{ height: ['35%', '100%', '45%'] }}
+                  animate={{ scaleY: [0.35, 1, 0.45] }}
                   transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut' }}
-                  className="w-[2px] rounded-full bg-current"
+                  className="w-[2px] h-full origin-bottom rounded-full bg-current will-change-transform"
                 />
                 <motion.span
-                  animate={{ height: ['90%', '40%', '100%'] }}
+                  animate={{ scaleY: [0.9, 0.4, 1] }}
                   transition={{ duration: 0.9, repeat: Infinity, ease: 'easeInOut' }}
-                  className="w-[2px] rounded-full bg-current"
+                  className="w-[2px] h-full origin-bottom rounded-full bg-current will-change-transform"
                 />
                 <motion.span
-                  animate={{ height: ['45%', '85%', '35%'] }}
+                  animate={{ scaleY: [0.45, 0.85, 0.35] }}
                   transition={{ duration: 1.25, repeat: Infinity, ease: 'easeInOut' }}
-                  className="w-[2px] rounded-full bg-current"
+                  className="w-[2px] h-full origin-bottom rounded-full bg-current will-change-transform"
                 />
               </span>
 

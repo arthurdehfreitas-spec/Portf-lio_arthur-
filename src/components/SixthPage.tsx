@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import type { MouseEvent, RefObject } from 'react';
 import {
   AnimatePresence,
@@ -247,7 +247,7 @@ const SEAL_ROSETTE_PATH = (() => {
   return `${pts.join(' ')} Z`;
 })();
 
-function RealisticCertificateSheet({
+const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
   cert,
   large = false,
 }: {
@@ -474,7 +474,7 @@ function RealisticCertificateSheet({
       </div>
     </div>
   );
-}
+});
 
 interface SixthPageProps {
   scrollContainerRef: RefObject<HTMLDivElement | null>;
@@ -484,7 +484,7 @@ interface SixthPageProps {
   onUserInteract?: () => void;
 }
 
-export default function SixthPage({
+function SixthPage({
   scrollContainerRef,
   coverProgressMV,
   externalPaused = false,
@@ -851,3 +851,5 @@ export default function SixthPage({
     </section>
   );
 }
+
+export default memo(SixthPage);

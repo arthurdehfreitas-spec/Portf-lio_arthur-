@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import {
   AnimatePresence,
@@ -29,8 +29,12 @@ export interface ProjectSlot {
   /** Optional editorial caption shown beneath hero frames */
   footnote?: string;
   imageSrc?: string;
+  imageWebpSrc?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   /** Optional looping motion video displayed directly inside the card & lightbox */
   videoSrc?: string;
+  videoPosterSrc?: string;
 }
 
 const FLUID_EASE = [0.22, 1, 0.36, 1] as const;
@@ -82,6 +86,9 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
     leftBaseVw: 108,
     topPct: '42%',
     imageSrc: '/projects/rotary-club-tupa-capa.jpg',
+    imageWebpSrc: '/projects/rotary-club-tupa-capa.webp',
+    imageWidth: 1280,
+    imageHeight: 720,
     footnote:
       'Animação 3D produzida com Google Flow para o Rotary Club Tupã e exibida em todos os postos de saúde da cidade.',
   },
@@ -109,6 +116,7 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
     leftBaseVw: 180,
     topPct: '13%',
     videoSrc: '/projects/ferramentas-tecnologia-motion.mp4',
+    videoPosterSrc: '/projects/ferramentas-tecnologia-poster.webp',
     footnote:
       'Criativo animado para redes sociais produzido com Google Flow e Canva, com carrossel contínuo de ferramentas em loop.',
   },
@@ -183,23 +191,42 @@ interface ParallaxCardProps {
   mouseY: MotionValue<number>;
   isHovered: boolean;
   hasAnyHover: boolean;
+  isSectionNear: boolean;
   onHoverStart: () => void;
   onHoverEnd: () => void;
   onSelect: () => void;
 }
 
-function ParallaxProjectCard({
+const ParallaxProjectCard = memo(function ParallaxProjectCard({
   project,
   progressMV,
   mouseX,
   mouseY,
   isHovered,
   hasAnyHover,
+  isSectionNear,
   onHoverStart,
   onHoverEnd,
   onSelect,
 }: ParallaxCardProps) {
   const cfg = DEPTH_CONFIG[project.depth];
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [hasLoadedVideo, setHasLoadedVideo] = useState(false);
+
+  // Lazy-load and auto-play looping project videos ONLY when Page 4 is actually near/in view
+  useEffect(() => {
+    if (!project.videoSrc) return;
+    if (isSectionNear && !hasLoadedVideo) {
+      setHasLoadedVideo(true);
+    }
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+    if (isSectionNear) {
+      void videoEl.play().catch(() => {});
+    } else {
+      videoEl.pause();
+    }
+  }, [hasLoadedVideo, isSectionNear, project.videoSrc]);
 
   // Horizontal parallax travel at layer-specific speed
   const left = useTransform(progressMV, (p) => `${project.leftBaseVw - p * cfg.travelVw}vw`);
@@ -264,21 +291,33 @@ function ParallaxProjectCard({
         >
           {project.videoSrc ? (
             <video
-              src={project.videoSrc}
-              autoPlay
+              ref={videoRef}
+              src={hasLoadedVideo ? project.videoSrc : undefined}
+              poster={project.videoPosterSrc}
               loop
               muted
               playsInline
-              preload="auto"
+              preload="none"
+              width={864}
+              height={1080}
               className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] pointer-events-none select-none"
             />
           ) : project.imageSrc ? (
-            <img
-              src={project.imageSrc}
-              alt={project.title}
-              draggable={false}
-              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] pointer-events-none select-none"
-            />
+            <picture className="block w-full h-full">
+              {project.imageWebpSrc && (
+                <source srcSet={project.imageWebpSrc} type="image/webp" />
+              )}
+              <img
+                src={project.imageSrc}
+                alt={project.title}
+                width={project.imageWidth ?? 1280}
+                height={project.imageHeight ?? 720}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] pointer-events-none select-none"
+              />
+            </picture>
           ) : (
             <div className="relative w-full h-full flex flex-col items-center justify-center p-3 text-center select-none">
               <span
@@ -331,7 +370,7 @@ function ParallaxProjectCard({
       </motion.button>
     </motion.div>
   );
-}
+});
 
 interface FourthPageProps {
   progressMV: MotionValue<number>;
@@ -344,7 +383,7 @@ interface FourthPageProps {
 const CINEMA_INTRO_HOLD_MS = 1_800;
 const CINEMA_CRUISE_MS = 15_500;
 
-export default function FourthPage({
+function FourthPage({
   progressMV,
   externalPaused = false,
   resetKey = 0,
@@ -352,6 +391,7 @@ export default function FourthPage({
   onUserInteract,
 }: FourthPageProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const isSectionNear = useInView(sectionRef, { amount: 0.05 });
   const isInView = useInView(sectionRef, { amount: 0.45 });
   const reducedMotion = Boolean(useReducedMotion());
 
@@ -531,6 +571,7 @@ export default function FourthPage({
             mouseY={mouseY}
             isHovered={hoveredId === project.id}
             hasAnyHover={hoveredId !== null}
+            isSectionNear={isSectionNear}
             onHoverStart={() => setHoveredId(project.id)}
             onHoverEnd={() => setHoveredId((prev) => (prev === project.id ? null : prev))}
             onSelect={() => {
@@ -567,6 +608,7 @@ export default function FourthPage({
               {expandedProject.videoSrc ? (
                 <video
                   src={expandedProject.videoSrc}
+                  poster={expandedProject.videoPosterSrc}
                   autoPlay
                   loop
                   muted
@@ -575,11 +617,19 @@ export default function FourthPage({
                   className="max-h-[78vh] max-w-full object-contain rounded-xl border border-white/10"
                 />
               ) : (
-                <img
-                  src={expandedProject.imageSrc}
-                  alt={expandedProject.title}
-                  className="w-full max-h-[78vh] object-contain rounded-xl border border-white/10"
-                />
+                <picture className="w-full flex justify-center">
+                  {expandedProject.imageWebpSrc && (
+                    <source srcSet={expandedProject.imageWebpSrc} type="image/webp" />
+                  )}
+                  <img
+                    src={expandedProject.imageSrc}
+                    alt={expandedProject.title}
+                    width={expandedProject.imageWidth ?? 1280}
+                    height={expandedProject.imageHeight ?? 720}
+                    decoding="async"
+                    className="w-full max-h-[78vh] object-contain rounded-xl border border-white/10"
+                  />
+                </picture>
               )}
               <div className="w-full mt-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 text-white/70">
                 <div className="max-w-2xl">
@@ -612,3 +662,5 @@ export default function FourthPage({
     </section>
   );
 }
+
+export default memo(FourthPage);

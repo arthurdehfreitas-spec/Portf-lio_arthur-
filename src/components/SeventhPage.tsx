@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { motion, useMotionValueEvent, useTransform } from 'framer-motion';
 import type { MotionValue } from 'framer-motion';
 
@@ -46,7 +46,7 @@ interface SeventhPageProps {
   onUserInteract?: () => void;
 }
 
-export default function SeventhPage({
+function SeventhPage({
   riseProgressMV,
   onReplayMovie,
   onUserInteract,
@@ -214,3 +214,5 @@ export default function SeventhPage({
     </motion.section>
   );
 }
+
+export default memo(SeventhPage);

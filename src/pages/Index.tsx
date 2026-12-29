@@ -1,16 +1,29 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue } from 'framer-motion';
 import gsap from 'gsap';
 import GrainOverlay from '../components/GrainOverlay';
 import Hero from '../components/Hero';
-import SecondPage from '../components/SecondPage';
-import ThirdPage from '../components/ThirdPage';
-import FourthPage from '../components/FourthPage';
-import FifthPage from '../components/FifthPage';
-import SixthPage from '../components/SixthPage';
-import SeventhPage from '../components/SeventhPage';
-import FinaleCurtainTransition from '../components/FinaleCurtainTransition';
 import { cinemaAudio } from '../utils/cinemaAudio';
+
+// Code-split below-the-fold sections & heavy velvet curtain canvas so initial Hero LCP stays ultra-fast,
+// then silently prefetch all chunks during idle time right after first paint so navigation has 0ms stall.
+const loadSecondPage = () => import('../components/SecondPage');
+const loadThirdPage = () => import('../components/ThirdPage');
+const loadFourthPage = () => import('../components/FourthPage');
+const loadFifthPage = () => import('../components/FifthPage');
+const loadSixthPage = () => import('../components/SixthPage');
+const loadSeventhPage = () => import('../components/SeventhPage');
+const loadFinaleCurtain = () => import('../components/FinaleCurtainTransition');
+
+const SecondPage = lazy(loadSecondPage);
+const ThirdPage = lazy(loadThirdPage);
+const FourthPage = lazy(loadFourthPage);
+const FifthPage = lazy(loadFifthPage);
+const SixthPage = lazy(loadSixthPage);
+const SeventhPage = lazy(loadSeventhPage);
+const FinaleCurtainTransition = lazy(loadFinaleCurtain);
+
+const PAGE_FALLBACK = <section className="h-screen w-screen min-w-[100vw] shrink-0 bg-[#0a0a0a]" />;
 
 type MovieStatus = 'idle' | 'playing' | 'paused' | 'ended';
 type FinaleCurtainStage = 'hidden' | 'closed' | 'opening';
@@ -118,6 +131,8 @@ export default function Index() {
   // - Page 6 -> Page 7 breaks the horizontal axis and rises Page 7 vertically from bottom to top (0 -> 1)
   const page4ProgressMV = useMotionValue(0);
   const page7ProgressMV = useMotionValue(0);
+  // GPU-driven progress MotionValue eliminates 60fps root React re-renders during Cinema Mode
+  const movieProgressMV = useMotionValue(0);
   const currentVirtualRef = useRef(0);
   const targetVirtualRef = useRef(0);
   const isVirtualAnimatingRef = useRef(false);
@@ -128,7 +143,6 @@ export default function Index() {
   const [heroRevealed, setHeroRevealed] = useState(false);
   const [hasChosenMode, setHasChosenMode] = useState(false);
   const [movieStatus, setMovieStatus] = useState<MovieStatus>('idle');
-  const [movieElapsedMs, setMovieElapsedMs] = useState(0);
   const [page2ResetKey, setPage2ResetKey] = useState(0);
   const [page3ResetKey, setPage3ResetKey] = useState(0);
   const [page4ResetKey, setPage4ResetKey] = useState(0);
@@ -156,6 +170,32 @@ export default function Index() {
       scrollContainerRef.current.scrollLeft = 0;
     }
   }, [isUnlocked]);
+
+  // Silently prefetch below-the-fold page chunks during idle time right after initial Hero paint
+  useEffect(() => {
+    const prefetchAll = () => {
+      void loadSecondPage();
+      void loadThirdPage();
+      void loadFourthPage();
+      void loadFifthPage();
+      void loadSixthPage();
+      void loadSeventhPage();
+      void loadFinaleCurtain();
+    };
+
+    const win = window as unknown as {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (typeof win.requestIdleCallback === 'function') {
+      const id = win.requestIdleCallback(prefetchAll, { timeout: 2000 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+
+    const timer = window.setTimeout(prefetchAll, 600);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   // Trigger musical closing cadence when arriving on the final page (Contato),
   // and gently resume the score if the user navigates back to earlier sections.
@@ -304,7 +344,7 @@ export default function Index() {
       container.scrollLeft = domLeft;
       page4ProgressMV.set(p4);
       page7ProgressMV.set(p7);
-      setActivePage(nextActivePage);
+      setActivePage((prev) => (prev === nextActivePage ? prev : nextActivePage));
       isProgrammaticScrollRef.current = false;
     },
     [getContactRiseSpan, getPanoramaSpan, page4ProgressMV, page7ProgressMV],
@@ -471,12 +511,12 @@ export default function Index() {
     setFinaleCurtainStage('hidden');
     movieElapsedRef.current = 0;
     lastMovieCueRef.current = 10; // Cue 1 slate already fired below
-    setMovieElapsedMs(0);
+    movieProgressMV.set(0);
     setPage2ResetKey((k) => k + 1);
     setIsCinemaLaunching(true);
     setMovieStatus('playing');
     flashCinemaSlate('CENA 01', 'SOBRE MIM', true);
-  }, [clearSlateTimer, flashCinemaSlate, heroRevealed, killCameraTween]);
+  }, [clearSlateTimer, flashCinemaSlate, heroRevealed, killCameraTween, movieProgressMV]);
 
   const startExplore = useCallback(() => {
     if (!heroRevealed) return;
@@ -505,7 +545,7 @@ export default function Index() {
     setMovieStatus('idle');
     movieElapsedRef.current = 0;
     lastMovieCueRef.current = -1;
-    setMovieElapsedMs(0);
+    movieProgressMV.set(0);
     cinemaAudio.resumeScore();
 
     const w = container.clientWidth || window.innerWidth || 1024;
@@ -629,9 +669,9 @@ export default function Index() {
   const handleFinaleOpenComplete = useCallback(() => {
     setFinaleCurtainStage('hidden');
     movieElapsedRef.current = TOTAL_MOVIE_MS;
-    setMovieElapsedMs(TOTAL_MOVIE_MS);
+    movieProgressMV.set(1);
     setMovieStatus('ended');
-  }, []);
+  }, [movieProgressMV]);
 
   // Master cinema playback loop: applies the silky blackout transition to CENA 01 -> 05,
   // and hands CENA 06 (Contato) over to the exclusive interactive split-curtain transition.
@@ -669,7 +709,7 @@ export default function Index() {
 
       const nextElapsed = movieElapsedRef.current + delta;
       movieElapsedRef.current = nextElapsed;
-      setMovieElapsedMs(nextElapsed);
+      movieProgressMV.set(Math.min(1, nextElapsed / TOTAL_MOVIE_MS));
 
       for (const t of CINEMA_TRANSITIONS) {
         const slateCode = t.cueId * 10;
@@ -717,7 +757,7 @@ export default function Index() {
 
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
-  }, [clearSlateTimer, flashCinemaSlate, movieStatus, panToPage, syncVirtualToPage]);
+  }, [clearSlateTimer, flashCinemaSlate, movieProgressMV, movieStatus, panToPage, syncVirtualToPage]);
 
   // Unified manual scroll, wheel, and keyboard controls:
   // Horizontal Pages 1..6 (Page 4 pinned panorama) + Vertical Bottom-to-Top rise for Page 7 (Contato)
@@ -807,7 +847,8 @@ export default function Index() {
       }
 
       if (container.clientWidth > 0 && page7ProgressMV.get() < 0.45) {
-        setActivePage(Math.round(container.scrollLeft / container.clientWidth));
+        const nextPage = Math.round(container.scrollLeft / container.clientWidth);
+        setActivePage((prev) => (prev === nextPage ? prev : nextPage));
       }
 
       // Sync virtual scroll only when scroll came from native touch/scrollbar drag (not our own virtual loop)
@@ -895,13 +936,15 @@ export default function Index() {
     setHeroRevealed(true);
   }, []);
 
-  const scrollToPage = (pageIndex: number) => {
-    if (scrollLockedRef.current) return;
-    pauseMovieForManualControl();
-    panToPage(pageIndex, 0.95, 'power3.inOut');
-  };
+  const scrollToPage = useCallback(
+    (pageIndex: number) => {
+      if (scrollLockedRef.current) return;
+      pauseMovieForManualControl();
+      panToPage(pageIndex, 0.95, 'power3.inOut');
+    },
+    [panToPage, pauseMovieForManualControl],
+  );
 
-  const movieProgressPct = Math.min(100, (movieElapsedMs / TOTAL_MOVIE_MS) * 100);
   const isMovieActive = movieStatus !== 'idle';
   const isMoviePaused = movieStatus === 'paused';
   const isFinaleCurtainActive = finaleCurtainStage !== 'hidden';
@@ -914,33 +957,33 @@ export default function Index() {
     !isCinemaLaunching &&
     cinemaSlate?.chapter !== 'CENA 01';
 
-  const letterboxHeight =
+  const letterboxScaleY =
     movieStatus === 'playing'
       ? finaleCurtainStage === 'opening'
         ? 0
         : isCinemaLaunching || isTransitioningScene
-          ? 42
-          : 18
+          ? 1
+          : 18 / 42
       : 0;
 
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-[#0a0a0a] text-foreground">
       <GrainOverlay />
 
-      {/* Cinema widescreen letterbox bars breathing smoothly on launch & transitions */}
+      {/* Cinema widescreen letterbox bars (GPU scaleY transform, zero layout thrash) */}
       <motion.div
         aria-hidden="true"
         initial={false}
-        animate={{ height: letterboxHeight }}
+        animate={{ scaleY: letterboxScaleY }}
         transition={{ duration: 0.95, ease: FLUID_EASE }}
-        className="pointer-events-none fixed top-0 inset-x-0 z-40 bg-black"
+        className="pointer-events-none fixed top-0 inset-x-0 z-40 h-[42px] origin-top bg-black will-change-transform"
       />
       <motion.div
         aria-hidden="true"
         initial={false}
-        animate={{ height: letterboxHeight }}
+        animate={{ scaleY: letterboxScaleY }}
         transition={{ duration: 0.95, ease: FLUID_EASE }}
-        className="pointer-events-none fixed bottom-0 inset-x-0 z-40 bg-black"
+        className="pointer-events-none fixed bottom-0 inset-x-0 z-40 h-[42px] origin-bottom bg-black will-change-transform"
       />
 
       {/* 100% opaque solid #0a0a0a blackout screen: one continuous silky dip-in (0.72s) and uninterrupted veil lift (1.05s) */}
@@ -1024,12 +1067,14 @@ export default function Index() {
       {/* Exclusive Interactive Finale Curtain for CENA FINAL -> Page 7 (Contato) */}
       <AnimatePresence>
         {finaleCurtainStage !== 'hidden' && (
-          <FinaleCurtainTransition
-            key="finale-curtain"
-            stage={finaleCurtainStage}
-            onCommitOpen={handleFinaleCommitOpen}
-            onOpenComplete={handleFinaleOpenComplete}
-          />
+          <Suspense fallback={null}>
+            <FinaleCurtainTransition
+              key="finale-curtain"
+              stage={finaleCurtainStage}
+              onCommitOpen={handleFinaleCommitOpen}
+              onOpenComplete={handleFinaleOpenComplete}
+            />
+          </Suspense>
         )}
       </AnimatePresence>
 
@@ -1061,56 +1106,68 @@ export default function Index() {
         />
 
         {/* Page 2 to the right */}
-        <SecondPage
-          scrollContainerRef={scrollContainerRef}
-          paused={isMoviePaused}
-          resetKey={page2ResetKey}
-        />
+        <Suspense fallback={PAGE_FALLBACK}>
+          <SecondPage
+            scrollContainerRef={scrollContainerRef}
+            paused={isMoviePaused}
+            resetKey={page2ResetKey}
+          />
+        </Suspense>
 
         {/* Page 3 to the right: interactive specialties + white motion stage */}
-        <ThirdPage
-          scrollContainerRef={scrollContainerRef}
-          externalPaused={isMoviePaused}
-          resetKey={page3ResetKey}
-          onUserInteract={pauseMovieForManualControl}
-        />
+        <Suspense fallback={PAGE_FALLBACK}>
+          <ThirdPage
+            scrollContainerRef={scrollContainerRef}
+            externalPaused={isMoviePaused}
+            resetKey={page3ResetKey}
+            onUserInteract={pauseMovieForManualControl}
+          />
+        </Suspense>
 
         {/* Page 4 to the right: panoramic multi-depth project gallery */}
-        <FourthPage
-          progressMV={page4ProgressMV}
-          externalPaused={isMoviePaused}
-          resetKey={page4ResetKey}
-          onScrubProgress={scrubPage4Progress}
-          onUserInteract={pauseMovieForManualControl}
-        />
+        <Suspense fallback={PAGE_FALLBACK}>
+          <FourthPage
+            progressMV={page4ProgressMV}
+            externalPaused={isMoviePaused}
+            resetKey={page4ResetKey}
+            onScrubProgress={scrubPage4Progress}
+            onUserInteract={pauseMovieForManualControl}
+          />
+        </Suspense>
 
         {/* Page 5 to the right: floating rounded-square tools showcase */}
-        <FifthPage
-          scrollContainerRef={scrollContainerRef}
-          isCinemaPlaying={movieStatus === 'playing'}
-          resetKey={page5ResetKey}
-          onUserInteract={pauseMovieForManualControl}
-        />
+        <Suspense fallback={PAGE_FALLBACK}>
+          <FifthPage
+            scrollContainerRef={scrollContainerRef}
+            isCinemaPlaying={movieStatus === 'playing'}
+            resetKey={page5ResetKey}
+            onUserInteract={pauseMovieForManualControl}
+          />
+        </Suspense>
 
-        {/* Page 6 to the right: O que eu sei fazer (recedes smoothly into depth as Page 7 rises vertically) */}
-        <SixthPage
-          scrollContainerRef={scrollContainerRef}
-          coverProgressMV={page7ProgressMV}
-          externalPaused={isMoviePaused}
-          resetKey={page6ResetKey}
-          onUserInteract={pauseMovieForManualControl}
-        />
+        {/* Page 6 to the right: Certificados & Formação */}
+        <Suspense fallback={PAGE_FALLBACK}>
+          <SixthPage
+            scrollContainerRef={scrollContainerRef}
+            coverProgressMV={page7ProgressMV}
+            externalPaused={isMoviePaused}
+            resetKey={page6ResetKey}
+            onUserInteract={pauseMovieForManualControl}
+          />
+        </Suspense>
       </main>
 
       {/* Page 7 (Contato): breaks the horizontal axis and rises vertically from bottom to top over Page 6 */}
-      <SeventhPage
-        riseProgressMV={page7ProgressMV}
-        onReplayMovie={replayMovie}
-        onUserInteract={pauseMovieForManualControl}
-      />
+      <Suspense fallback={null}>
+        <SeventhPage
+          riseProgressMV={page7ProgressMV}
+          onReplayMovie={replayMovie}
+          onUserInteract={pauseMovieForManualControl}
+        />
+      </Suspense>
       </motion.div>
 
-      {/* Razor-thin full-width movie progress hairline at very bottom */}
+      {/* Razor-thin full-width movie progress hairline at very bottom (GPU scaleX, 0 React re-renders) */}
       <AnimatePresence>
         {showCinemaHud && (
           <motion.div
@@ -1121,9 +1178,9 @@ export default function Index() {
             aria-hidden="true"
             className="pointer-events-none fixed bottom-0 inset-x-0 z-50 h-[2px] bg-white/10"
           >
-            <div
-              style={{ width: `${movieProgressPct}%` }}
-              className="h-full bg-white transition-[width] duration-100 ease-linear"
+            <motion.div
+              style={{ scaleX: movieProgressMV }}
+              className="h-full w-full origin-left bg-white will-change-transform"
             />
           </motion.div>
         )}

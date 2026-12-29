@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { memo, useCallback, useState } from 'react';
 import { motion } from 'framer-motion';
 import HeroIntro from './HeroIntro';
 
@@ -9,7 +9,7 @@ interface HeroProps {
   isCinemaLaunching?: boolean;
 }
 
-export default function Hero({
+function Hero({
   onHeroReveal,
   onStartMovie,
   onStartExplore,
@@ -117,3 +117,5 @@ export default function Hero({
     </section>
   );
 }
+
+export default memo(Hero);

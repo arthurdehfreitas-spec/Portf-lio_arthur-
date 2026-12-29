@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import {
   AnimatePresence,
@@ -294,7 +294,7 @@ interface ThirdPageProps {
 
 const AUTO_ADVANCE_MS = 6_000;
 
-export default function ThirdPage({
+function ThirdPage({
   scrollContainerRef,
   externalPaused = false,
   resetKey = 0,
@@ -502,3 +502,5 @@ export default function ThirdPage({
     </section>
   );
 }
+
+export default memo(ThirdPage);

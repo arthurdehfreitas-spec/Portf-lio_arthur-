@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView } from 'framer-motion';
 
 interface Scene {
@@ -31,25 +31,30 @@ interface ArthurBioReelProps {
   resetKey?: number;
 }
 
-export default function ArthurBioReel({
+function ArthurBioReel({
   paused = false,
   resetKey = 0,
 }: ArthurBioReelProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const isInView = useInView(containerRef, { amount: 0.35 });
-  const [elapsedMs, setElapsedMs] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const elapsedRef = useRef(0);
+  const activeIndexRef = useRef(0);
   const lastFrameRef = useRef<number | null>(null);
 
   // Start cleanly from the beginning when arriving on Page 2 or when Movie Mode restarts it
   useEffect(() => {
     if (isInView || resetKey > 0) {
-      setElapsedMs(0);
+      elapsedRef.current = 0;
+      activeIndexRef.current = 0;
+      setActiveIndex(0);
       lastFrameRef.current = null;
     }
   }, [isInView, resetKey]);
 
+  // Only tick when Page 2 is actually visible, and only trigger a React render on scene boundaries
   useEffect(() => {
-    if (paused) {
+    if (paused || !isInView) {
       lastFrameRef.current = null;
       return;
     }
@@ -62,15 +67,20 @@ export default function ArthurBioReel({
       const delta = Math.min(100, now - lastFrameRef.current);
       lastFrameRef.current = now;
 
-      setElapsedMs((prev) => (prev + delta) % TOTAL_DURATION_MS);
+      elapsedRef.current = (elapsedRef.current + delta) % TOTAL_DURATION_MS;
+      const nextIndex = getSceneAt(elapsedRef.current);
+      if (nextIndex !== activeIndexRef.current) {
+        activeIndexRef.current = nextIndex;
+        setActiveIndex(nextIndex);
+      }
+
       rafId = window.requestAnimationFrame(tick);
     };
 
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
-  }, [paused]);
+  }, [isInView, paused]);
 
-  const activeIndex = getSceneAt(elapsedMs);
   const activeScene = SCENES[activeIndex].id;
 
   return (
@@ -239,3 +249,5 @@ export default function ArthurBioReel({
     </div>
   );
 }
+
+export default memo(ArthurBioReel);
