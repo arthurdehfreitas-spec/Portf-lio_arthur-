@@ -16,26 +16,30 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
     id: 'whatsapp',
     number: '01',
     label: 'WhatsApp',
-    value: 'Seu número aqui',
+    value: '(14) 99895-0174',
+    href: 'https://wa.me/5514998950174',
   },
   {
     id: 'email',
     number: '02',
     label: 'E-mail',
-    value: 'seuemail@exemplo.com',
+    value: 'arthurdehfreitas@gmail.com',
+    href: 'mailto:arthurdehfreitas@gmail.com',
     copyable: true,
   },
   {
     id: 'instagram',
     number: '03',
     label: 'Instagram',
-    value: '@seuinstagram',
+    value: '@arthurhfreitasmelo',
+    href: 'https://www.instagram.com/arthurhfreitasmelo/',
   },
   {
     id: 'linkedin',
     number: '04',
     label: 'LinkedIn',
-    value: 'linkedin.com/in/seu-perfil',
+    value: 'linkedin.com/in/arthur-melo-987874398',
+    href: 'https://www.linkedin.com/in/arthur-melo-987874398',
   },
 ];
 
@@ -147,6 +151,7 @@ function SeventhPage({
           className="md:col-span-7 flex flex-col will-change-transform"
           onClick={() => onUserInteract?.()}
         >
+          <div className="border-b border-white/10">
           {CONTACT_CHANNELS.map((channel) => {
             const isLinked = Boolean(channel.href);
             const rowContent = (
@@ -199,15 +204,16 @@ function SeventhPage({
             return (
               <div
                 key={channel.id}
-                className="border-t border-white/10 last:border-b [&>div]:border-0 cursor-default"
+                className="border-t border-white/10 [&>div]:border-0 cursor-default"
               >
                 {rowContent}
               </div>
             );
           })}
+          </div>
 
           <p className="mt-4 text-[10px] tracking-[0.2em] uppercase text-white/30">
-            Espaços prontos para seus links reais de contato
+            Disponível para novos projetos e oportunidades
           </p>
         </motion.div>
       </div>
