@@ -19,6 +19,8 @@ export interface ToolTile {
   imgClassName?: string;
   left: string;
   top: string;
+  mobileLeft: string;
+  mobileTop: string;
   size: 'sm' | 'md' | 'lg';
   depth: number;
   driftX: number;
@@ -36,9 +38,11 @@ export const TOOL_TILES: ToolTile[] = [
     number: '01',
     name: 'GitHub',
     logoSrc: '/logos/github.svg',
-    imgClassName: 'p-4 sm:p-[18px]',
+    imgClassName: 'p-3 sm:p-[18px]',
     left: '12%',
     top: '33%',
+    mobileLeft: '28%',
+    mobileTop: '28%',
     size: 'md',
     depth: 1.1,
     driftX: 10,
@@ -52,9 +56,11 @@ export const TOOL_TILES: ToolTile[] = [
     number: '02',
     name: 'Google Flow',
     logoSrc: '/logos/google-flow.webp',
-    imgClassName: 'p-3 sm:p-3.5 mix-blend-lighten',
+    imgClassName: 'p-2.5 sm:p-3.5 mix-blend-lighten',
     left: '28%',
     top: '17%',
+    mobileLeft: '18%',
+    mobileTop: '14%',
     size: 'lg',
     depth: 0.85,
     driftX: -9,
@@ -68,9 +74,11 @@ export const TOOL_TILES: ToolTile[] = [
     number: '03',
     name: 'ChatGPT',
     logoSrc: '/logos/chatgpt.svg',
-    imgClassName: 'p-4 sm:p-[18px]',
+    imgClassName: 'p-3 sm:p-[18px]',
     left: '53%',
     top: '16%',
+    mobileLeft: '50%',
+    mobileTop: '12%',
     size: 'md',
     depth: 1.15,
     driftX: 10,
@@ -84,9 +92,11 @@ export const TOOL_TILES: ToolTile[] = [
     number: '04',
     name: 'Claude',
     logoSrc: '/logos/claude.svg',
-    imgClassName: 'p-4 sm:p-[18px]',
+    imgClassName: 'p-3 sm:p-[18px]',
     left: '75%',
     top: '18%',
+    mobileLeft: '82%',
+    mobileTop: '14%',
     size: 'lg',
     depth: 1.0,
     driftX: -10,
@@ -100,9 +110,11 @@ export const TOOL_TILES: ToolTile[] = [
     number: '05',
     name: 'Antigravity',
     logoSrc: '/logos/antigravity.svg',
-    imgClassName: 'p-4 sm:p-[18px]',
+    imgClassName: 'p-3 sm:p-[18px]',
     left: '86%',
     top: '36%',
+    mobileLeft: '72%',
+    mobileTop: '28%',
     size: 'lg',
     depth: 0.95,
     driftX: -10,
@@ -116,9 +128,11 @@ export const TOOL_TILES: ToolTile[] = [
     number: '06',
     name: 'Google Ads',
     logoSrc: '/logos/google-ads.svg',
-    imgClassName: 'p-4 sm:p-[18px]',
+    imgClassName: 'p-3 sm:p-[18px]',
     left: '14%',
     top: '59%',
+    mobileLeft: '18%',
+    mobileTop: '68%',
     size: 'lg',
     depth: 1.25,
     driftX: 9,
@@ -132,9 +146,11 @@ export const TOOL_TILES: ToolTile[] = [
     number: '07',
     name: 'Meta Ads',
     logoSrc: '/logos/meta-ads.svg',
-    imgClassName: 'p-4 sm:p-[18px]',
+    imgClassName: 'p-3 sm:p-[18px]',
     left: '84%',
     top: '59%',
+    mobileLeft: '82%',
+    mobileTop: '68%',
     size: 'md',
     depth: 1.15,
     driftX: -10,
@@ -148,9 +164,11 @@ export const TOOL_TILES: ToolTile[] = [
     number: '08',
     name: 'Canva',
     logoSrc: '/logos/canva.svg',
-    imgClassName: 'p-3 sm:p-3.5',
+    imgClassName: 'p-2.5 sm:p-3.5',
     left: '22%',
     top: '76%',
+    mobileLeft: '50%',
+    mobileTop: '66%',
     size: 'md',
     depth: 1.0,
     driftX: 10,
@@ -164,9 +182,11 @@ export const TOOL_TILES: ToolTile[] = [
     number: '09',
     name: 'Affinity',
     logoSrc: '/logos/affinity.svg',
-    imgClassName: 'p-3.5 sm:p-4',
+    imgClassName: 'p-2.5 sm:p-4',
     left: '41%',
     top: '77%',
+    mobileLeft: '21%',
+    mobileTop: '81%',
     size: 'md',
     depth: 0.8,
     driftX: -8,
@@ -180,9 +200,11 @@ export const TOOL_TILES: ToolTile[] = [
     number: '10',
     name: 'HTML5',
     logoSrc: '/logos/html5.svg',
-    imgClassName: 'p-3.5 sm:p-4',
+    imgClassName: 'p-2.5 sm:p-4',
     left: '60%',
     top: '77%',
+    mobileLeft: '50%',
+    mobileTop: '82%',
     size: 'md',
     depth: 0.95,
     driftX: 9,
@@ -196,9 +218,11 @@ export const TOOL_TILES: ToolTile[] = [
     number: '11',
     name: 'Power BI',
     logoSrc: '/logos/power-bi.svg',
-    imgClassName: 'p-4 sm:p-[18px]',
+    imgClassName: 'p-3 sm:p-[18px]',
     left: '77%',
     top: '74%',
+    mobileLeft: '79%',
+    mobileTop: '81%',
     size: 'md',
     depth: 1.15,
     driftX: 10,
@@ -228,9 +252,9 @@ const CINEMA_INITIAL_BREATH_MS = 800;
 const CINEMA_STEP_MS = 1_350;
 
 const SIZE_CLASSES: Record<ToolTile['size'], string> = {
-  sm: 'w-16 h-16 sm:w-[70px] sm:h-[70px] md:w-[78px] md:h-[78px] rounded-2xl',
-  md: 'w-[72px] h-[72px] sm:w-20 sm:h-20 md:w-[90px] md:h-[90px] rounded-[20px]',
-  lg: 'w-20 h-20 sm:w-[88px] sm:h-[88px] md:w-[100px] md:h-[100px] rounded-[22px]',
+  sm: 'w-[54px] h-[54px] sm:w-[70px] sm:h-[70px] md:w-[78px] md:h-[78px] rounded-[16px] sm:rounded-2xl',
+  md: 'w-[58px] h-[58px] sm:w-20 sm:h-20 md:w-[90px] md:h-[90px] rounded-[18px] sm:rounded-[20px]',
+  lg: 'w-[62px] h-[62px] sm:w-[88px] sm:h-[88px] md:w-[100px] md:h-[100px] rounded-[19px] sm:rounded-[22px]',
 };
 
 interface FloatingTileProps {
@@ -240,6 +264,7 @@ interface FloatingTileProps {
   isHovered: boolean;
   hasAnyHover: boolean;
   isSectionInView: boolean;
+  isMobile: boolean;
   reducedMotion: boolean;
   onHoverStart: () => void;
   onHoverEnd: () => void;
@@ -253,78 +278,86 @@ const FloatingTile = memo(function FloatingTile({
   isHovered,
   hasAnyHover,
   isSectionInView,
+  isMobile,
   reducedMotion,
   onHoverStart,
   onHoverEnd,
   onSelect,
 }: FloatingTileProps) {
-  const parallaxX = useTransform(mouseX, (v) => v * 16 * tile.depth);
-  const parallaxY = useTransform(mouseY, (v) => v * 12 * tile.depth);
+  const parallaxX = useTransform(mouseX, (v) => (isMobile ? 0 : v * 16 * tile.depth));
+  const parallaxY = useTransform(mouseY, (v) => (isMobile ? 0 : v * 12 * tile.depth));
+  const driftScale = isMobile ? 0.42 : 1;
 
   return (
-    <motion.div
+    <div
       style={{
-        left: tile.left,
-        top: tile.top,
-        x: parallaxX,
-        y: parallaxY,
+        left: isMobile ? tile.mobileLeft : tile.left,
+        top: isMobile ? tile.mobileTop : tile.top,
       }}
-      className="absolute -translate-x-1/2 -translate-y-1/2 z-20 will-change-transform"
+      className={`absolute z-20 ${isMobile ? '-translate-x-1/2 -translate-y-1/2' : ''}`}
     >
       <motion.div
-        animate={
-          reducedMotion || !isSectionInView
-            ? { x: 0, y: 0, rotate: 0 }
-            : {
-                x: [0, tile.driftX, -tile.driftX * 0.45, 0],
-                y: [0, tile.driftY, -tile.driftY * 0.65, 0],
-                rotate: [-tile.rotate, tile.rotate, -tile.rotate * 0.5, -tile.rotate],
-              }
-        }
-        transition={
-          reducedMotion || !isSectionInView
-            ? { duration: 0.3 }
-            : {
-                duration: tile.duration,
-                delay: tile.delay,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }
-        }
-        className="relative"
+        style={{
+          x: parallaxX,
+          y: parallaxY,
+        }}
+        className="will-change-transform"
       >
-        <motion.button
-          type="button"
-          aria-label={tile.name}
-          onMouseEnter={onHoverStart}
-          onMouseLeave={onHoverEnd}
-          onFocus={onHoverStart}
-          onBlur={onHoverEnd}
-          onClick={onSelect}
-          animate={{ scale: isHovered ? 1.1 : 1 }}
-          whileTap={{ scale: 0.97 }}
-          transition={{ duration: 0.38, ease: FLUID_EASE }}
-          className={`relative flex flex-col items-center justify-center select-none transition-colors duration-300 focus:outline-none ${SIZE_CLASSES[tile.size]} ${
-            isHovered
-              ? 'bg-[#1a1a1a] border border-white/50'
-              : 'bg-[#121212] border border-white/14 hover:border-white/40'
-          } ${hasAnyHover && !isHovered ? 'opacity-55' : 'opacity-100'}`}
+        <motion.div
+          animate={
+            reducedMotion || !isSectionInView
+              ? { x: 0, y: 0, rotate: 0 }
+              : {
+                  x: [0, tile.driftX * driftScale, -tile.driftX * 0.45 * driftScale, 0],
+                  y: [0, tile.driftY * driftScale, -tile.driftY * 0.65 * driftScale, 0],
+                  rotate: [-tile.rotate, tile.rotate, -tile.rotate * 0.5, -tile.rotate],
+                }
+          }
+          transition={
+            reducedMotion || !isSectionInView
+              ? { duration: 0.3 }
+              : {
+                  duration: tile.duration,
+                  delay: tile.delay,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }
+          }
+          className="relative"
         >
-          <img
-            src={tile.logoSrc}
-            alt={tile.name}
-            width={64}
-            height={64}
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-            className={`w-full h-full object-contain pointer-events-none select-none transition-transform duration-300 ${
-              tile.imgClassName ?? 'p-3.5 sm:p-4'
-            }`}
-          />
-        </motion.button>
+          <motion.button
+            type="button"
+            aria-label={tile.name}
+            onMouseEnter={onHoverStart}
+            onMouseLeave={onHoverEnd}
+            onFocus={onHoverStart}
+            onBlur={onHoverEnd}
+            onClick={onSelect}
+            animate={{ scale: isHovered ? 1.1 : 1 }}
+            whileTap={{ scale: 0.97 }}
+            transition={{ duration: 0.38, ease: FLUID_EASE }}
+            className={`relative flex flex-col items-center justify-center select-none transition-colors duration-300 focus:outline-none ${SIZE_CLASSES[tile.size]} ${
+              isHovered
+                ? 'bg-[#1a1a1a] border border-white/50'
+                : 'bg-[#121212] border border-white/14 hover:border-white/40'
+            } ${hasAnyHover && !isHovered ? 'opacity-55' : 'opacity-100'}`}
+          >
+            <img
+              src={tile.logoSrc}
+              alt={tile.name}
+              width={64}
+              height={64}
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              className={`w-full h-full object-contain pointer-events-none select-none transition-transform duration-300 ${
+                tile.imgClassName ?? 'p-3.5 sm:p-4'
+              }`}
+            />
+          </motion.button>
+        </motion.div>
       </motion.div>
-    </motion.div>
+    </div>
   );
 });
 
@@ -347,6 +380,17 @@ function FifthPage({
   const reducedMotion = Boolean(useReducedMotion());
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [cinemaHighlightId, setCinemaHighlightId] = useState<string | null>(null);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false,
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   // Invisible-mouse clockwise spotlight exclusively during Cinema Mode ("Assistir história")
   useEffect(() => {
@@ -423,7 +467,7 @@ function FifthPage({
       aria-label="Quinta página — Ferramentas"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative h-screen w-screen min-w-[100vw] shrink-0 overflow-hidden bg-[#0a0a0a] flex items-center justify-center"
+      className="relative h-[100dvh] w-screen min-w-[100vw] shrink-0 overflow-hidden bg-[#0a0a0a] flex items-center justify-center"
     >
       <motion.div
         style={{ opacity: contentOpacity, scale: contentScale }}
@@ -469,10 +513,20 @@ function FifthPage({
             isHovered={activeId === tile.id}
             hasAnyHover={activeId !== null}
             isSectionInView={isSectionNear}
+            isMobile={isMobile}
             reducedMotion={reducedMotion}
-            onHoverStart={() => setHoveredId(tile.id)}
-            onHoverEnd={() => setHoveredId((prev) => (prev === tile.id ? null : prev))}
-            onSelect={() => onUserInteract?.()}
+            onHoverStart={() => {
+              if (!isMobile) setHoveredId(tile.id);
+            }}
+            onHoverEnd={() => {
+              if (!isMobile) setHoveredId((prev) => (prev === tile.id ? null : prev));
+            }}
+            onSelect={() => {
+              if (isMobile) {
+                setHoveredId((prev) => (prev === tile.id ? null : tile.id));
+              }
+              onUserInteract?.();
+            }}
           />
         ))}
       </motion.div>

@@ -35,11 +35,11 @@ function SecondPage({
     <section
       id="about"
       aria-label="Segunda página"
-      className="relative h-screen w-screen shrink-0 overflow-hidden flex items-center justify-start px-6 sm:px-10 md:px-16 lg:px-20"
+      className="relative h-[100dvh] w-screen shrink-0 overflow-hidden flex items-center justify-center md:justify-start px-5 sm:px-10 md:px-16 lg:px-20 pb-14 md:pb-0"
     >
       <motion.div
         style={{ scale, opacity, x: xOffset }}
-        className="w-full flex justify-start origin-left will-change-transform"
+        className="w-full flex justify-center md:justify-start origin-center md:origin-left will-change-transform"
       >
         <ArthurBioReel paused={paused} resetKey={resetKey} />
       </motion.div>

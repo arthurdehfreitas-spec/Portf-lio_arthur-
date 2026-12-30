@@ -88,15 +88,15 @@ function ArthurBioReel({
       ref={containerRef}
       role="region"
       aria-label="Vídeo de apresentação de Arthur"
-      className="relative w-full max-w-[680px] sm:max-w-[740px] md:max-w-[800px] lg:max-w-[860px] aspect-[16/10] max-h-[82vh] rounded-2xl overflow-hidden bg-[#fafafa] text-[#0a0a0a] select-none"
+      className="relative w-full max-w-[680px] sm:max-w-[740px] md:max-w-[800px] lg:max-w-[860px] aspect-[4/3] sm:aspect-[16/10] min-h-[290px] sm:min-h-0 max-h-[76dvh] sm:max-h-[82vh] rounded-2xl overflow-hidden bg-[#fafafa] text-[#0a0a0a] select-none"
     >
       {/* Subtle top-left editorial label */}
-      <div className="absolute top-6 left-7 z-20 text-[10px] tracking-[0.22em] uppercase text-[#0a0a0a]/45 font-medium">
+      <div className="absolute top-4 left-5 sm:top-6 sm:left-7 z-20 text-[10px] tracking-[0.22em] uppercase text-[#0a0a0a]/45 font-medium">
         Sobre mim
       </div>
 
       {/* Main kinetic typography stage (plays continuously in loop) */}
-      <div className="relative z-10 w-full h-full flex items-center justify-center px-10 sm:px-14">
+      <div className="relative z-10 w-full h-full flex items-center justify-center px-6 pt-11 pb-6 sm:px-14 sm:py-0">
         <AnimatePresence mode="wait">
           {activeScene === 'name' && (
             <motion.div
@@ -110,7 +110,7 @@ function ArthurBioReel({
               <span className="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-[#0a0a0a]/55 mb-3 font-medium">
                 Olá, meu nome é
               </span>
-              <h2 className="font-display text-[clamp(4.2rem,9vw,6.8rem)] leading-none tracking-tight text-[#0a0a0a]">
+              <h2 className="font-display text-[clamp(3.1rem,9vw,6.8rem)] leading-none tracking-tight text-[#0a0a0a]">
                 ARTHUR
               </h2>
               <motion.div
@@ -134,7 +134,7 @@ function ArthurBioReel({
               <span className="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-[#0a0a0a]/55 mb-2 font-medium">
                 Tenho
               </span>
-              <h2 className="font-display text-[clamp(4rem,8.5vw,6.4rem)] leading-none tracking-tight text-[#0a0a0a]">
+              <h2 className="font-display text-[clamp(2.9rem,8.5vw,6.4rem)] leading-none tracking-tight text-[#0a0a0a]">
                 19 ANOS
               </h2>
             </motion.div>
@@ -171,7 +171,7 @@ function ArthurBioReel({
               <span className="text-[11px] sm:text-xs tracking-[0.26em] uppercase text-[#0a0a0a]/55 mb-2 font-medium">
                 Formado em
               </span>
-              <h2 className="font-display text-[clamp(2.8rem,5.8vw,4.5rem)] leading-[0.98] tracking-tight text-[#0a0a0a]">
+              <h2 className="font-display text-[clamp(2.15rem,5.8vw,4.5rem)] leading-[0.98] tracking-tight text-[#0a0a0a]">
                 TÉCNICO EM
                 <br />
                 ELETRÔNICA
@@ -208,7 +208,7 @@ function ArthurBioReel({
               <span className="text-[11px] sm:text-xs tracking-[0.26em] uppercase text-[#0a0a0a]/55 mb-2 font-medium">
                 E também em
               </span>
-              <h2 className="font-display text-[clamp(2.8rem,5.8vw,4.5rem)] leading-[0.98] tracking-tight text-[#0a0a0a]">
+              <h2 className="font-display text-[clamp(2.05rem,5.8vw,4.5rem)] leading-[0.98] tracking-tight text-[#0a0a0a]">
                 TÉCNICO EM
                 <br />
                 ELETROTÉCNICA
@@ -228,7 +228,7 @@ function ArthurBioReel({
               <span className="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-[#0a0a0a]/55 mb-2.5 font-medium">
                 Pelo
               </span>
-              <h2 className="font-display text-[clamp(2.6rem,5.5vw,4.3rem)] leading-[0.98] tracking-tight text-[#0a0a0a]">
+              <h2 className="font-display text-[clamp(1.95rem,5.5vw,4.3rem)] leading-[0.98] tracking-tight text-[#0a0a0a]">
                 INSTITUTO FEDERAL
                 <br />
                 DE TUPÃ

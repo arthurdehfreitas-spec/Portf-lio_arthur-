@@ -23,7 +23,7 @@ const SixthPage = lazy(loadSixthPage);
 const SeventhPage = lazy(loadSeventhPage);
 const FinaleCurtainTransition = lazy(loadFinaleCurtain);
 
-const PAGE_FALLBACK = <section className="h-screen w-screen min-w-[100vw] shrink-0 bg-[#0a0a0a]" />;
+const PAGE_FALLBACK = <section className="h-[100dvh] w-screen min-w-[100vw] shrink-0 bg-[#0a0a0a]" />;
 
 type MovieStatus = 'idle' | 'playing' | 'paused' | 'ended';
 type FinaleCurtainStage = 'hidden' | 'closed' | 'opening';
@@ -140,6 +140,10 @@ export default function Index() {
   const isProgrammaticScrollRef = useRef(false);
 
   const [activePage, setActivePage] = useState(0);
+  const activePageRef = useRef(0);
+  useEffect(() => {
+    activePageRef.current = activePage;
+  }, [activePage]);
   const [heroRevealed, setHeroRevealed] = useState(false);
   const [hasChosenMode, setHasChosenMode] = useState(false);
   const [movieStatus, setMovieStatus] = useState<MovieStatus>('idle');
@@ -254,9 +258,12 @@ export default function Index() {
     }
   }, []);
 
-  const getPanoramaSpan = useCallback((pageWidth: number) => Math.round(pageWidth * 2.2), []);
+  const getPanoramaSpan = useCallback((pageWidth: number) => {
+    const isCompact = pageWidth < 768;
+    return Math.round(pageWidth * (isCompact ? 4.1 : 2.2));
+  }, []);
   const getContactRiseSpan = useCallback(
-    (pageWidth: number) => Math.round(Math.max(window.innerHeight * 1.1, pageWidth * 0.92)),
+    (pageWidth: number) => Math.round(Math.max(window.innerHeight * 1.05, pageWidth * 0.92)),
     [],
   );
 
@@ -905,14 +912,155 @@ export default function Index() {
       }
     };
 
+    // Unified mobile touch-drag engine with silky momentum:
+    // Allows swiping left/right OR up/down on phones & tablets to glide effortlessly through
+    // Pages 1..3 -> Page 4 pinned panorama (all 8 projects) -> Pages 5..6 -> Page 7 vertical rise.
+    let touchActive = false;
+    let touchTracking = false;
+    let touchLastX = 0;
+    let touchLastY = 0;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchVelocity = 0;
+    let touchLastTime = 0;
+
+    const shouldIgnoreTouchTarget = (target: EventTarget | null) => {
+      if (!(target instanceof HTMLElement)) return false;
+      return Boolean(
+        target.closest('[data-touch-ignore="true"], [role="dialog"], [role="slider"]'),
+      );
+    };
+
+    const handleTouchStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) {
+        touchActive = false;
+        touchTracking = false;
+        return;
+      }
+      if (finaleStageRef.current !== 'hidden' || scrollLockedRef.current) return;
+      if (shouldIgnoreTouchTarget(e.target)) return;
+
+      const t = e.touches[0];
+      touchActive = true;
+      touchTracking = false;
+      touchStartX = t.clientX;
+      touchStartY = t.clientY;
+      touchLastX = t.clientX;
+      touchLastY = t.clientY;
+      touchVelocity = 0;
+      touchLastTime = performance.now();
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (!touchActive || e.touches.length !== 1) return;
+      if (finaleStageRef.current !== 'hidden' || scrollLockedRef.current) {
+        touchActive = false;
+        return;
+      }
+
+      const t = e.touches[0];
+      const totalDx = t.clientX - touchStartX;
+      const totalDy = t.clientY - touchStartY;
+
+      // Require a small 6px movement before capturing so taps on buttons/links/cards stay instant
+      if (!touchTracking) {
+        if (Math.hypot(totalDx, totalDy) < 6) return;
+        touchTracking = true;
+        pauseMovieForManualControl();
+        killCameraTween();
+        if (!isVirtualAnimatingRef.current) {
+          targetVirtualRef.current = currentVirtualRef.current;
+        }
+      }
+
+      e.preventDefault();
+
+      const dx = t.clientX - touchLastX;
+      const dy = t.clientY - touchLastY;
+      touchLastX = t.clientX;
+      touchLastY = t.clientY;
+
+      const w = container.clientWidth;
+      if (w <= 0) return;
+      const span4 = getPanoramaSpan(w);
+      const span7 = getContactRiseSpan(w);
+      const maxVirtual = 5 * w + span4 + span7;
+
+      // Both horizontal swipe (left = forward) and vertical swipe (up = forward) advance smoothly
+      const dominantDelta = Math.abs(dx) >= Math.abs(dy) ? -dx : -dy;
+      const step = dominantDelta * 1.35;
+
+      const now = performance.now();
+      const dt = Math.max(8, now - touchLastTime);
+      touchLastTime = now;
+      touchVelocity = touchVelocity * 0.6 + (step / dt) * 0.4;
+
+      targetVirtualRef.current = Math.max(
+        0,
+        Math.min(maxVirtual, targetVirtualRef.current + step),
+      );
+
+      if (!isVirtualAnimatingRef.current) {
+        isVirtualAnimatingRef.current = true;
+        virtualRafRef.current = window.requestAnimationFrame(animateVirtualScroll);
+      }
+    };
+
+    const handleTouchEnd = () => {
+      if (!touchActive) return;
+      const wasTracking = touchTracking;
+      touchActive = false;
+      touchTracking = false;
+
+      if (!wasTracking || scrollLockedRef.current) return;
+
+      const w = container.clientWidth;
+      if (w <= 0) return;
+      const span4 = getPanoramaSpan(w);
+      const span7 = getContactRiseSpan(w);
+      const maxVirtual = 5 * w + span4 + span7;
+
+      // Gentle inertial throw after finger lift
+      const momentum = Math.max(-w * 0.85, Math.min(w * 0.85, touchVelocity * 190));
+      targetVirtualRef.current = Math.max(
+        0,
+        Math.min(maxVirtual, targetVirtualRef.current + momentum),
+      );
+
+      if (!isVirtualAnimatingRef.current) {
+        isVirtualAnimatingRef.current = true;
+        virtualRafRef.current = window.requestAnimationFrame(animateVirtualScroll);
+      }
+    };
+
+    // Keep virtual scroll aligned when mobile browser bars resize or orientation changes
+    const handleResize = () => {
+      if (scrollLockedRef.current || cameraTweenRef.current) return;
+      const p4 = page4ProgressMV.get();
+      const p7 = page7ProgressMV.get();
+      const pageIdx = p7 >= 0.45 ? 6 : p4 > 0.01 && p4 < 0.99 ? 3 : activePageRef.current;
+      syncVirtualToPage(pageIdx, p4, p7);
+      applyVirtualScroll(currentVirtualRef.current);
+    };
+
     viewport.addEventListener('wheel', handleWheel, { passive: false });
+    viewport.addEventListener('touchstart', handleTouchStart, { passive: true });
+    viewport.addEventListener('touchmove', handleTouchMove, { passive: false });
+    viewport.addEventListener('touchend', handleTouchEnd, { passive: true });
+    viewport.addEventListener('touchcancel', handleTouchEnd, { passive: true });
     container.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
 
     return () => {
       viewport.removeEventListener('wheel', handleWheel);
+      viewport.removeEventListener('touchstart', handleTouchStart);
+      viewport.removeEventListener('touchmove', handleTouchMove);
+      viewport.removeEventListener('touchend', handleTouchEnd);
+      viewport.removeEventListener('touchcancel', handleTouchEnd);
       container.removeEventListener('scroll', handleScroll);
       window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
       clearSlateTimer();
       killCameraTween();
       stopVirtualInertia();
@@ -928,6 +1076,7 @@ export default function Index() {
     panToPage,
     pauseMovieForManualControl,
     stopVirtualInertia,
+    syncVirtualToPage,
     toggleMoviePlayPause,
     totalPages,
   ]);
@@ -967,7 +1116,7 @@ export default function Index() {
       : 0;
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-[#0a0a0a] text-foreground">
+    <div className="relative h-[100dvh] w-screen overflow-hidden bg-[#0a0a0a] text-foreground">
       <GrainOverlay />
 
       {/* Cinema widescreen letterbox bars (GPU scaleY transform, zero layout thrash) */}
@@ -1087,15 +1236,15 @@ export default function Index() {
           duration: isCurtainClosed || finaleCurtainStage === 'closed' ? 0.85 : 1.15,
           ease: FLUID_EASE,
         }}
-        className={`relative z-10 h-screen w-screen origin-center ${
+        className={`relative z-10 h-[100dvh] w-screen origin-center ${
           isCurtainClosed || isFinaleCurtainActive ? 'will-change-transform' : ''
         }`}
       >
       {/* Horizontal-only scroll track for Pages 1..6 (locked until user chooses an option on Hero) */}
       <main
         ref={scrollContainerRef}
-        className={`relative flex flex-nowrap h-screen w-screen overflow-y-hidden ${
-          isUnlocked ? 'overflow-x-auto' : 'overflow-x-hidden touch-none'
+        className={`relative flex flex-nowrap h-[100dvh] w-screen overflow-y-hidden touch-none ${
+          isUnlocked ? 'overflow-x-hidden md:overflow-x-auto' : 'overflow-x-hidden'
         }`}
       >
         <Hero
@@ -1186,29 +1335,57 @@ export default function Index() {
         )}
       </AnimatePresence>
 
-      {/* Discreet page indicator (hidden during cinema chapter transitions) */}
+      {/* Discreet page indicator (hidden during cinema chapter transitions; comfortable touch targets on mobile) */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: showPageIndicator ? 1 : 0 }}
         transition={{ duration: 0.45, ease: FLUID_EASE }}
         aria-label="Indicador de páginas"
-        className={`fixed bottom-6 right-6 md:bottom-8 md:right-10 z-50 flex items-center gap-2.5 ${
+        className={`fixed bottom-4 left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:bottom-8 md:right-10 z-50 flex items-center gap-0.5 md:gap-2.5 px-2.5 py-1 md:p-0 rounded-full bg-[#0a0a0a]/75 backdrop-blur-sm border border-white/10 md:bg-transparent md:backdrop-blur-none md:border-0 ${
           showPageIndicator ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
       >
+        <button
+          type="button"
+          aria-label="Página anterior"
+          disabled={activePage <= 0}
+          onClick={() => scrollToPage(Math.max(0, activePage - 1))}
+          className="md:hidden w-7 h-7 flex items-center justify-center text-white/65 disabled:opacity-25 active:text-white transition-colors"
+        >
+          <svg viewBox="0 0 16 16" fill="none" className="w-3.5 h-3.5" aria-hidden="true">
+            <path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+
         {Array.from({ length: totalPages }).map((_, idx) => (
           <button
             key={idx}
             type="button"
             aria-label={`Ir para página ${idx + 1}`}
             onClick={() => scrollToPage(idx)}
-            className={`h-1.5 rounded-full transition-all duration-300 ${
-              activePage === idx
-                ? 'w-6 bg-white'
-                : 'w-1.5 bg-white/35 hover:bg-white/65'
-            }`}
-          />
+            className="flex items-center justify-center py-2.5 px-1 md:p-0 focus:outline-none"
+          >
+            <span
+              className={`block h-1.5 rounded-full transition-all duration-300 ${
+                activePage === idx
+                  ? 'w-5 md:w-6 bg-white'
+                  : 'w-1.5 bg-white/35 hover:bg-white/65'
+              }`}
+            />
+          </button>
         ))}
+
+        <button
+          type="button"
+          aria-label="Próxima página"
+          disabled={activePage >= totalPages - 1}
+          onClick={() => scrollToPage(Math.min(totalPages - 1, activePage + 1))}
+          className="md:hidden w-7 h-7 flex items-center justify-center text-white/65 disabled:opacity-25 active:text-white transition-colors"
+        >
+          <svg viewBox="0 0 16 16" fill="none" className="w-3.5 h-3.5" aria-hidden="true">
+            <path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
       </motion.div>
     </div>
   );

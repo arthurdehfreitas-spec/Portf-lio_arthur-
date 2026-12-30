@@ -27,19 +27,19 @@ const WORD_PHASES: Record<
 > = {
   word1: {
     text: 'MARKETING',
-    sizeClass: 'text-[clamp(2.6rem,5.2vw,4.3rem)]',
+    sizeClass: 'text-[clamp(2rem,8.5vw,4.3rem)] md:text-[clamp(2.6rem,5.2vw,4.3rem)]',
   },
   word2: {
     text: 'DESIGN',
-    sizeClass: 'text-[clamp(3.6rem,7.2vw,5.8rem)]',
+    sizeClass: 'text-[clamp(2.5rem,10.5vw,5.8rem)] md:text-[clamp(3.6rem,7.2vw,5.8rem)]',
   },
   word3: {
     text: 'ESTRATÉGIA',
-    sizeClass: 'text-[clamp(4.8rem,9.5vw,7.8rem)]',
+    sizeClass: 'text-[clamp(2.75rem,11.5vw,7.8rem)] md:text-[clamp(4.8rem,9.5vw,7.8rem)]',
   },
   word4: {
     text: 'CRIAÇÃO',
-    sizeClass: 'text-[clamp(6rem,12.5vw,10.2rem)]',
+    sizeClass: 'text-[clamp(3.2rem,13.5vw,10.2rem)] md:text-[clamp(6rem,12.5vw,10.2rem)]',
   },
 };
 
@@ -281,7 +281,7 @@ export default function HeroIntro({ onRevealHero, onComplete }: HeroIntroProps) 
                 ? { duration: 1.55, ease: [0.25, 0.1, 0.25, 1] }
                 : { duration: 1.15, ease: FLUID_EASE }
             }
-            className="relative z-10 flex items-baseline justify-center whitespace-nowrap will-change-transform origin-center font-display tracking-tight text-[clamp(3.1rem,10vw,9.2rem)] leading-none"
+            className="relative z-10 flex items-baseline justify-center whitespace-nowrap will-change-transform origin-center font-display tracking-tight text-[clamp(2.05rem,9.2vw,9.2rem)] leading-none"
           >
             <span>OLÁ</span>
 

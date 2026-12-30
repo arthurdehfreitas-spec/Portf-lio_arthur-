@@ -272,17 +272,17 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
       {/* Crisp double formal diploma frame on freshly pressed matte ivory cardstock */}
       <div
         className={`relative w-full h-full flex flex-col justify-between ${
-          large ? 'p-4 sm:p-5' : 'p-2.5 sm:p-3'
+          large ? 'p-2.5 sm:p-5' : 'p-1.5 sm:p-3'
         }`}
       >
         <div
           className={`relative w-full h-full border-[1.5px] border-[#1a1a1a]/85 flex flex-col justify-between ${
-            large ? 'p-1.5' : 'p-1'
+            large ? 'p-1 sm:p-1.5' : 'p-0.5 sm:p-1'
           }`}
         >
           <div
             className={`relative w-full h-full border border-[#1a1a1a]/25 flex flex-col justify-between ${
-              large ? 'px-7 py-6 sm:px-10 sm:py-8' : 'px-5 py-4 sm:px-7 sm:py-5'
+              large ? 'px-4 py-3 sm:px-10 sm:py-8' : 'px-3 py-2 sm:px-7 sm:py-5'
             }`}
           >
             {/* Clean engraved corner ornaments */}
@@ -290,8 +290,8 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
               aria-hidden="true"
               viewBox="0 0 24 24"
               fill="none"
-              className={`pointer-events-none absolute top-1.5 left-1.5 text-[#1a1a1a]/65 ${
-                large ? 'w-5 h-5' : 'w-3.5 h-3.5'
+              className={`pointer-events-none absolute top-1 left-1 sm:top-1.5 sm:left-1.5 text-[#1a1a1a]/65 ${
+                large ? 'w-3.5 h-3.5 sm:w-5 sm:h-5' : 'w-2.5 h-2.5 sm:w-3.5 sm:h-3.5'
               }`}
             >
               <path d="M1 12V1h11M1 6h5V1" stroke="currentColor" strokeWidth="1.25" />
@@ -300,8 +300,8 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
               aria-hidden="true"
               viewBox="0 0 24 24"
               fill="none"
-              className={`pointer-events-none absolute top-1.5 right-1.5 text-[#1a1a1a]/65 ${
-                large ? 'w-5 h-5' : 'w-3.5 h-3.5'
+              className={`pointer-events-none absolute top-1 right-1 sm:top-1.5 sm:right-1.5 text-[#1a1a1a]/65 ${
+                large ? 'w-3.5 h-3.5 sm:w-5 sm:h-5' : 'w-2.5 h-2.5 sm:w-3.5 sm:h-3.5'
               }`}
             >
               <path d="M23 12V1H12M23 6h-5V1" stroke="currentColor" strokeWidth="1.25" />
@@ -310,8 +310,8 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
               aria-hidden="true"
               viewBox="0 0 24 24"
               fill="none"
-              className={`pointer-events-none absolute bottom-1.5 left-1.5 text-[#1a1a1a]/65 ${
-                large ? 'w-5 h-5' : 'w-3.5 h-3.5'
+              className={`pointer-events-none absolute bottom-1 left-1 sm:bottom-1.5 sm:left-1.5 text-[#1a1a1a]/65 ${
+                large ? 'w-3.5 h-3.5 sm:w-5 sm:h-5' : 'w-2.5 h-2.5 sm:w-3.5 sm:h-3.5'
               }`}
             >
               <path d="M1 12v11h11M1 18h5v5" stroke="currentColor" strokeWidth="1.25" />
@@ -320,30 +320,30 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
               aria-hidden="true"
               viewBox="0 0 24 24"
               fill="none"
-              className={`pointer-events-none absolute bottom-1.5 right-1.5 text-[#1a1a1a]/65 ${
-                large ? 'w-5 h-5' : 'w-3.5 h-3.5'
+              className={`pointer-events-none absolute bottom-1 right-1 sm:bottom-1.5 sm:right-1.5 text-[#1a1a1a]/65 ${
+                large ? 'w-3.5 h-3.5 sm:w-5 sm:h-5' : 'w-2.5 h-2.5 sm:w-3.5 sm:h-3.5'
               }`}
             >
               <path d="M23 12v11H12M23 18h-5v5" stroke="currentColor" strokeWidth="1.25" />
             </svg>
 
             {/* Top Institutional Header */}
-            <div className="flex flex-col items-center text-center">
+            <div className="flex flex-col items-center text-center px-2">
               <span
-                className={`tracking-[0.22em] uppercase font-medium text-[#1a1a1a]/75 leading-snug ${
-                  large ? 'text-[10px] sm:text-[11px]' : 'text-[8.5px] sm:text-[9.5px]'
+                className={`tracking-[0.16em] sm:tracking-[0.22em] uppercase font-medium text-[#1a1a1a]/75 leading-tight sm:leading-snug ${
+                  large ? 'text-[7.5px] sm:text-[11px]' : 'text-[6.5px] sm:text-[9.5px]'
                 }`}
               >
                 {cert.institutionFull}
               </span>
               <div
                 className={`bg-[#1a1a1a]/30 ${
-                  large ? 'w-16 h-px my-2' : 'w-12 h-px my-1.5'
+                  large ? 'w-10 sm:w-16 h-px my-1 sm:my-2' : 'w-8 sm:w-12 h-px my-1 sm:my-1.5'
                 }`}
               />
               <span
-                className={`tracking-[0.26em] uppercase font-semibold text-[#111111] ${
-                  large ? 'text-[11px] sm:text-xs' : 'text-[9px] sm:text-[10px]'
+                className={`tracking-[0.18em] sm:tracking-[0.26em] uppercase font-semibold text-[#111111] ${
+                  large ? 'text-[8px] sm:text-xs' : 'text-[7px] sm:text-[10px]'
                 }`}
               >
                 {cert.documentType}
@@ -351,10 +351,10 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
             </div>
 
             {/* Center Formal Body: high-contrast, crisp spacing, zero overlapping clutter */}
-            <div className="flex flex-col items-center text-center my-auto px-2">
+            <div className="flex flex-col items-center text-center my-auto px-1 sm:px-2">
               <span
                 className={`italic font-serif text-[#1a1a1a]/70 ${
-                  large ? 'text-xs sm:text-sm' : 'text-[10.5px] sm:text-xs'
+                  large ? 'text-[9.5px] sm:text-sm' : 'text-[8.5px] sm:text-xs'
                 }`}
               >
                 Certificamos que
@@ -362,7 +362,7 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
 
               <span
                 className={`font-serif italic font-semibold tracking-tight text-[#0d0d0d] leading-snug ${
-                  large ? 'text-2xl sm:text-3xl mt-1 mb-1.5' : 'text-lg sm:text-[1.45rem] mt-0.5 mb-1'
+                  large ? 'text-base sm:text-3xl mt-0.5 sm:mt-1 mb-0.5 sm:mb-1.5' : 'text-[13.5px] sm:text-[1.45rem] mt-0.5 mb-0.5 sm:mb-1'
                 }`}
               >
                 Arthur Henrique de Freitas Melo
@@ -370,7 +370,7 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
 
               <span
                 className={`text-[#1a1a1a]/75 font-normal ${
-                  large ? 'text-xs sm:text-[13px] mb-3' : 'text-[10px] sm:text-[11.5px] mb-2'
+                  large ? 'text-[9px] sm:text-[13px] mb-1.5 sm:mb-3' : 'text-[8px] sm:text-[11.5px] mb-1 sm:mb-2'
                 }`}
               >
                 {cert.leadText}
@@ -378,15 +378,15 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
 
               <span
                 className={`font-display tracking-[0.03em] text-[#0a0a0a] leading-none ${
-                  large ? 'text-3xl sm:text-[2.75rem]' : 'text-2xl sm:text-[2.1rem]'
+                  large ? 'text-xl sm:text-[2.75rem]' : 'text-[1.15rem] sm:text-[2.1rem]'
                 }`}
               >
                 {cert.title}
               </span>
 
               <span
-                className={`text-[#1a1a1a]/75 tracking-[0.14em] uppercase font-medium ${
-                  large ? 'text-[10px] sm:text-[11px] mt-3' : 'text-[8.5px] sm:text-[9.5px] mt-2'
+                className={`text-[#1a1a1a]/75 tracking-[0.1em] sm:tracking-[0.14em] uppercase font-medium ${
+                  large ? 'text-[7.5px] sm:text-[11px] mt-1.5 sm:mt-3' : 'text-[6.5px] sm:text-[9.5px] mt-1 sm:mt-2'
                 }`}
               >
                 {cert.metaLine}
@@ -394,14 +394,14 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
             </div>
 
             {/* Bottom Official Signatures & Crisp Embossed Rosette Seal */}
-            <div className="grid grid-cols-3 items-end gap-3 pt-1">
+            <div className="grid grid-cols-3 items-end gap-2 sm:gap-3 pt-0.5 sm:pt-1">
               {/* Left Signature */}
-              <div className="flex flex-col items-center text-center">
+              <div className="flex flex-col items-center text-center min-w-0">
                 <svg
                   viewBox="0 0 90 24"
                   fill="none"
                   aria-hidden="true"
-                  className={`text-[#141414]/80 ${large ? 'w-24 h-6' : 'w-16 sm:w-[72px] h-4'}`}
+                  className={`text-[#141414]/80 ${large ? 'w-14 h-4 sm:w-24 sm:h-6' : 'w-11 h-3 sm:w-[72px] sm:h-4'}`}
                 >
                   <path
                     d={SIGNATURE_PATHS_LEFT[cert.signatureVariant]}
@@ -410,10 +410,10 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
                     strokeLinecap="round"
                   />
                 </svg>
-                <div className="w-full max-w-[125px] h-px bg-[#1a1a1a]/45 mb-1" />
+                <div className="w-full max-w-[125px] h-px bg-[#1a1a1a]/45 mb-0.5 sm:mb-1" />
                 <span
-                  className={`tracking-[0.12em] uppercase text-[#1a1a1a]/70 truncate max-w-full ${
-                    large ? 'text-[8.5px] sm:text-[9px]' : 'text-[7px] sm:text-[8px]'
+                  className={`tracking-[0.08em] sm:tracking-[0.12em] uppercase text-[#1a1a1a]/70 truncate max-w-full ${
+                    large ? 'text-[6.5px] sm:text-[9px]' : 'text-[5.5px] sm:text-[8px]'
                   }`}
                 >
                   {cert.signerLeft}
@@ -422,7 +422,7 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
 
               {/* Center Embossed Official Seal with Ribbon Tails */}
               <div className="flex flex-col items-center justify-end">
-                <div className={`relative flex items-center justify-center ${large ? 'w-14 h-16' : 'w-10 h-11 sm:w-11 sm:h-12'}`}>
+                <div className={`relative flex items-center justify-center ${large ? 'w-9 h-10 sm:w-14 sm:h-16' : 'w-7 h-8 sm:w-11 sm:h-12'}`}>
                   <svg viewBox="0 0 56 64" fill="none" aria-hidden="true" className="w-full h-full">
                     <path d="M20 42 L15 62 L23 56 L27 62 L28 44 Z" fill="#1a1a1a" />
                     <path d="M36 42 L41 62 L33 56 L29 62 L28 44 Z" fill="#2c2c2c" />
@@ -445,12 +445,12 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
               </div>
 
               {/* Right Signature */}
-              <div className="flex flex-col items-center text-center">
+              <div className="flex flex-col items-center text-center min-w-0">
                 <svg
                   viewBox="0 0 90 24"
                   fill="none"
                   aria-hidden="true"
-                  className={`text-[#141414]/80 ${large ? 'w-24 h-6' : 'w-16 sm:w-[72px] h-4'}`}
+                  className={`text-[#141414]/80 ${large ? 'w-14 h-4 sm:w-24 sm:h-6' : 'w-11 h-3 sm:w-[72px] sm:h-4'}`}
                 >
                   <path
                     d={SIGNATURE_PATHS_RIGHT[cert.signatureVariant]}
@@ -459,10 +459,10 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
                     strokeLinecap="round"
                   />
                 </svg>
-                <div className="w-full max-w-[125px] h-px bg-[#1a1a1a]/45 mb-1" />
+                <div className="w-full max-w-[125px] h-px bg-[#1a1a1a]/45 mb-0.5 sm:mb-1" />
                 <span
-                  className={`tracking-[0.12em] uppercase text-[#1a1a1a]/70 truncate max-w-full ${
-                    large ? 'text-[8.5px] sm:text-[9px]' : 'text-[7px] sm:text-[8px]'
+                  className={`tracking-[0.08em] sm:tracking-[0.12em] uppercase text-[#1a1a1a]/70 truncate max-w-full ${
+                    large ? 'text-[6.5px] sm:text-[9px]' : 'text-[5.5px] sm:text-[8px]'
                   }`}
                 >
                   {cert.signerRight}
@@ -593,7 +593,7 @@ function SixthPage({
       ref={sectionRef}
       id="certificates"
       aria-label="Sexta página — Certificados e Formação"
-      className="relative h-screen w-screen min-w-[100vw] shrink-0 overflow-hidden bg-[#0a0a0a] flex items-center justify-center px-6 sm:px-10 md:px-14 lg:px-20 pb-14 md:pb-12"
+      className="relative h-[100dvh] w-screen min-w-[100vw] shrink-0 overflow-hidden bg-[#0a0a0a] flex items-center justify-center px-5 sm:px-10 md:px-14 lg:px-20 pt-3 pb-16 md:pt-0 md:pb-12"
     >
       {/* Recedes smoothly into depth as Page 7 (Contato) rises vertically from the bottom */}
       <motion.div
@@ -602,7 +602,7 @@ function SixthPage({
       >
         <motion.div
           style={{ opacity: contentOpacity, x: contentX }}
-          className="relative z-10 w-full max-w-6xl flex flex-col gap-8 md:gap-10 will-change-transform"
+          className="relative z-10 w-full max-w-6xl flex flex-col gap-4 sm:gap-8 md:gap-10 will-change-transform"
         >
           {/* Top minimal header */}
           <div className="flex items-end justify-between gap-4">
@@ -610,28 +610,28 @@ function SixthPage({
               <span className="text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-white/45">
                 Formação &amp; Credenciais
               </span>
-              <div className="overflow-hidden mt-1.5">
+              <div className="overflow-hidden mt-1 sm:mt-1.5">
                 <motion.h2
                   initial={{ y: '100%', opacity: 0 }}
                   animate={isInView ? { y: '0%', opacity: 1 } : { y: '100%', opacity: 0 }}
                   transition={{ duration: 0.8, ease: FLUID_EASE }}
-                  className="font-display text-3xl sm:text-4xl md:text-5xl tracking-tight text-white leading-none"
+                  className="font-display text-2xl sm:text-4xl md:text-5xl tracking-tight text-white leading-none"
                 >
                   CERTIFICADOS
                 </motion.h2>
               </div>
             </div>
 
-            <span className="hidden sm:inline-block text-[10px] tracking-[0.26em] uppercase tabular-nums text-white/40">
+            <span className="inline-block text-[10px] tracking-[0.26em] uppercase tabular-nums text-white/40">
               {activeItem.number} / {String(CERTIFICATES.length).padStart(2, '0')}
             </span>
           </div>
 
           {/* Main 2-column Certificate Showcase: crisp stacked paper diplomas (left) + clean dossier (right) */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-14 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 md:gap-10 lg:gap-14 items-center">
             {/* Left column: Sculptural stacked matte-ivory certificate sheets */}
             <div
-              className="md:col-span-7 lg:col-span-7 flex flex-col items-center justify-center pt-5 md:pt-7"
+              className="md:col-span-7 lg:col-span-7 flex flex-col items-center justify-center pt-5 sm:pt-6 md:pt-7 pr-3 sm:pr-0"
               style={{ perspective: 1400 }}
               onMouseEnter={() => setIsHoverPaused(true)}
               onMouseMove={handleDeckMouseMove}
@@ -643,7 +643,7 @@ function SixthPage({
                   rotateX: reducedMotion ? 0 : tiltRotateX,
                   transformStyle: 'preserve-3d',
                 }}
-                className="relative w-full max-w-[540px] aspect-[1.36/1]"
+                className="relative w-full max-w-[330px] sm:max-w-[540px] aspect-[1.36/1]"
               >
                 {stackedCards.map(({ cert, idx, offset }) => {
                   const isFront = offset === 0;
@@ -719,24 +719,24 @@ function SixthPage({
                   transition={{ duration: 0.48, ease: FLUID_EASE }}
                   className="flex flex-col items-start"
                 >
-                  <span className="text-[10px] sm:text-[11px] tracking-[0.26em] uppercase text-white/45">
+                  <span className="text-[10px] sm:text-[11px] tracking-[0.24em] sm:tracking-[0.26em] uppercase text-white/45">
                     {activeItem.category} · {activeItem.institution}
                   </span>
 
-                  <h3 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white leading-[0.95]">
+                  <h3 className="mt-1.5 sm:mt-3 font-display text-2xl sm:text-4xl lg:text-5xl tracking-tight text-white leading-[0.95]">
                     {activeItem.title}
                   </h3>
 
-                  <div className="w-8 h-px bg-white/25 my-5" />
+                  <div className="w-8 h-px bg-white/25 my-3 sm:my-5" />
 
-                  <p className="text-xs sm:text-sm text-white/65 font-light leading-relaxed max-w-md min-h-[4.25rem]">
+                  <p className="text-xs sm:text-sm text-white/65 font-light leading-relaxed max-w-md min-h-[3.25rem] sm:min-h-[4.25rem]">
                     {activeItem.description}
                   </p>
                 </motion.div>
               </AnimatePresence>
 
               {/* Deck navigation controls + synchronized slim progress bars */}
-              <div className="mt-7 sm:mt-8 flex items-center gap-4 max-w-md">
+              <div className="mt-4 sm:mt-8 flex items-center gap-3 sm:gap-4 max-w-md">
                 <div className="flex items-center gap-2 shrink-0">
                   <button
                     type="button"
@@ -817,12 +817,15 @@ function SixthPage({
       <AnimatePresence>
         {lightboxItem && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            data-touch-ignore="true"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: FLUID_EASE }}
             onClick={() => setLightboxItem(null)}
-            className="fixed inset-0 z-50 bg-[#0a0a0a]/95 backdrop-blur-md flex items-center justify-center p-5 sm:p-10"
+            className="fixed inset-0 z-50 bg-[#0a0a0a]/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-10"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.94, y: 14 }}

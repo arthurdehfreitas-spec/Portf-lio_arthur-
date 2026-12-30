@@ -348,11 +348,11 @@ function ThirdPage({
       ref={sectionRef}
       id="skills"
       aria-label="Terceira página — O que eu faço"
-      className="relative h-screen w-screen min-w-[100vw] shrink-0 overflow-hidden flex items-center justify-center px-6 sm:px-8 md:px-12 lg:px-20 pb-12 md:pb-8"
+      className="relative h-[100dvh] w-screen min-w-[100vw] shrink-0 overflow-hidden flex items-center justify-center px-5 sm:px-8 md:px-12 lg:px-20 pt-4 pb-16 md:pt-0 md:pb-8"
     >
       <motion.div
         style={{ opacity: contentOpacity, x: contentX }}
-        className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-14 items-center will-change-transform"
+        className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 md:gap-8 lg:gap-14 items-center will-change-transform"
       >
         {/* Left column: interactive editorial specialty list */}
         <div
@@ -360,11 +360,11 @@ function ThirdPage({
           onMouseEnter={() => setIsHoverPaused(true)}
           onMouseLeave={() => setIsHoverPaused(false)}
         >
-          <div className="mb-4 md:mb-6 lg:mb-8">
-            <span className="text-[11px] tracking-[0.26em] uppercase text-white/45">
+          <div className="mb-2.5 sm:mb-4 md:mb-6 lg:mb-8">
+            <span className="text-[10px] sm:text-[11px] tracking-[0.26em] uppercase text-white/45">
               O que eu faço
             </span>
-            <div className="w-6 h-px bg-white/25 mt-2" />
+            <div className="w-6 h-px bg-white/25 mt-1.5 sm:mt-2" />
           </div>
 
           <div role="tablist" aria-label="Especialidades" className="flex flex-col">
@@ -382,18 +382,18 @@ function ThirdPage({
                     setActiveIndex(idx);
                     onUserInteract?.();
                   }}
-                  className="relative group flex items-baseline justify-between gap-3 py-2.5 md:py-3 lg:py-4 border-t border-white/10 last:border-b text-left transition-colors"
+                  className="relative group flex items-baseline justify-between gap-3 py-1.5 sm:py-2.5 md:py-3 lg:py-4 border-t border-white/10 last:border-b text-left transition-colors"
                 >
-                  <div className="flex items-baseline gap-3 lg:gap-4">
+                  <div className="flex items-baseline gap-2.5 sm:gap-3 lg:gap-4">
                     <span
-                      className={`text-[11px] tracking-[0.2em] tabular-nums transition-colors duration-300 ${
+                      className={`text-[10px] sm:text-[11px] tracking-[0.2em] tabular-nums transition-colors duration-300 ${
                         isActive ? 'text-white/80' : 'text-white/25 group-hover:text-white/50'
                       }`}
                     >
                       {item.number}
                     </span>
                     <span
-                      className={`font-display text-2xl sm:text-3xl md:text-[1.95rem] lg:text-[2.6rem] leading-none tracking-tight transition-all duration-300 ${
+                      className={`font-display text-xl sm:text-3xl md:text-[1.95rem] lg:text-[2.6rem] leading-none tracking-tight transition-all duration-300 ${
                         isActive
                           ? 'text-white translate-x-1.5'
                           : 'text-white/35 group-hover:text-white/75'
@@ -443,13 +443,13 @@ function ThirdPage({
           <div
             role="tabpanel"
             aria-label={activeSpecialty.title}
-            className="relative w-full max-w-[680px] aspect-[16/10] max-h-[62vh] md:max-h-[66vh] rounded-2xl overflow-hidden bg-[#fafafa] text-[#0a0a0a] select-none"
+            className="relative w-full max-w-[680px] min-h-[248px] sm:min-h-0 sm:aspect-[16/10] max-h-[52dvh] sm:max-h-[62vh] md:max-h-[66vh] rounded-2xl overflow-hidden bg-[#fafafa] text-[#0a0a0a] select-none flex items-center"
           >
             {/* Subtle top-left editorial tag */}
-            <div className="absolute top-5 left-6 lg:top-6 lg:left-7 z-20 flex items-center gap-2.5 text-[10px] tracking-[0.22em] uppercase text-[#0a0a0a]/45 font-medium">
+            <div className="absolute top-3.5 left-4 sm:top-5 sm:left-6 lg:top-6 lg:left-7 z-20 flex items-center gap-2 sm:gap-2.5 text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-[#0a0a0a]/45 font-medium">
               <span className="tabular-nums">{activeSpecialty.number}</span>
               <span className="w-3 h-px bg-[#0a0a0a]/25" />
-              <span>{activeSpecialty.title}</span>
+              <span className="truncate max-w-[200px] sm:max-w-none">{activeSpecialty.title}</span>
             </div>
 
             <AnimatePresence mode="wait">
@@ -459,7 +459,7 @@ function ThirdPage({
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 exit={{ opacity: 0, y: -10, filter: 'blur(8px)' }}
                 transition={{ duration: 0.45, ease: FLUID_EASE }}
-                className="relative z-10 w-full h-full flex flex-col items-center justify-center text-center px-6 sm:px-10 lg:px-14"
+                className="relative z-10 w-full h-full flex flex-col items-center justify-center text-center px-5 pt-10 pb-5 sm:py-0 sm:px-10 lg:px-14"
               >
                 {activeSpecialty.videoSrc ? (
                   <video
@@ -472,21 +472,23 @@ function ThirdPage({
                   />
                 ) : (
                   <>
-                    <div className="mb-3 lg:mb-5">{activeSpecialty.visual}</div>
+                    <div className="mb-2 sm:mb-3 lg:mb-5 scale-[0.78] sm:scale-100 origin-center">
+                      {activeSpecialty.visual}
+                    </div>
 
-                    <h2 className="font-display text-[clamp(2rem,4vw,3.9rem)] leading-[0.96] tracking-tight text-[#0a0a0a]">
+                    <h2 className="font-display text-[clamp(1.65rem,4vw,3.9rem)] leading-[0.96] tracking-tight text-[#0a0a0a]">
                       {activeSpecialty.headline}
                     </h2>
 
-                    <p className="mt-3 lg:mt-4 text-xs sm:text-sm text-[#0a0a0a]/65 max-w-md font-light leading-relaxed">
+                    <p className="mt-2 sm:mt-3 lg:mt-4 text-[11px] sm:text-sm text-[#0a0a0a]/65 max-w-md font-light leading-relaxed">
                       {activeSpecialty.summary}
                     </p>
 
-                    <div className="mt-4 lg:mt-6 flex flex-wrap items-center justify-center gap-2">
+                    <div className="mt-3 sm:mt-4 lg:mt-6 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
                       {activeSpecialty.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="px-3 py-1 rounded-full text-[10px] tracking-[0.16em] uppercase text-[#0a0a0a]/70 bg-[#0a0a0a]/[0.06]"
+                          className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] tracking-[0.16em] uppercase text-[#0a0a0a]/70 bg-[#0a0a0a]/[0.06]"
                         >
                           {tag}
                         </span>

@@ -28,7 +28,7 @@ function Hero({
   }, []);
 
   return (
-    <section className="relative h-screen w-screen shrink-0 overflow-hidden">
+    <section className="relative h-[100dvh] w-screen shrink-0 overflow-hidden">
       {!introDone && (
         <HeroIntro
           onRevealHero={handleRevealHero}
@@ -36,8 +36,8 @@ function Hero({
         />
       )}
 
-      <div className="relative z-10 h-full flex items-center px-4 sm:px-6 md:px-12 lg:px-16">
-        <div className="w-full max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-10 md:gap-12">
+      <div className="relative z-10 h-full flex items-center px-5 sm:px-6 md:px-12 lg:px-16">
+        <div className="w-full max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-8 sm:gap-10 md:gap-12">
           <motion.div
             initial={{ opacity: 0, scale: 0.98, y: 16, filter: 'blur(8px)' }}
             animate={

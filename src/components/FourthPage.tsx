@@ -21,11 +21,14 @@ export interface ProjectSlot {
   year: string;
   aspectClass: string;
   widthClass: string;
+  mobileWidthClass: string;
   depth: DepthLayer;
   /** Starting horizontal position in vw at progress = 0 (all off-screen right so intro is pure typography) */
   leftBaseVw: number;
+  mobileLeftBaseVw: number;
   /** Vertical anchor in % of viewport height */
   topPct: string;
+  mobileTopPct: string;
   /** Optional editorial caption shown beneath hero frames */
   footnote?: string;
   imageSrc?: string;
@@ -44,6 +47,7 @@ const DEPTH_CONFIG: Record<
   DepthLayer,
   {
     travelVw: number;
+    mobileTravelVw: number;
     entryY: number;
     pointerFactor: number;
     zClass: string;
@@ -52,6 +56,7 @@ const DEPTH_CONFIG: Record<
 > = {
   back: {
     travelVw: 248,
+    mobileTravelVw: 592,
     entryY: 22,
     pointerFactor: 4,
     zClass: 'z-10',
@@ -59,6 +64,7 @@ const DEPTH_CONFIG: Record<
   },
   mid: {
     travelVw: 266,
+    mobileTravelVw: 596,
     entryY: 32,
     pointerFactor: 8,
     zClass: 'z-20',
@@ -66,6 +72,7 @@ const DEPTH_CONFIG: Record<
   },
   front: {
     travelVw: 284,
+    mobileTravelVw: 600,
     entryY: 42,
     pointerFactor: 12,
     zClass: 'z-30',
@@ -82,9 +89,12 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
     year: '2026',
     aspectClass: 'aspect-video',
     widthClass: 'w-[228px] sm:w-[258px] md:w-[288px] lg:w-[324px]',
+    mobileWidthClass: 'w-[74vw] max-w-[290px]',
     depth: 'mid',
     leftBaseVw: 108,
+    mobileLeftBaseVw: 106,
     topPct: '42%',
+    mobileTopPct: '24%',
     imageSrc: '/projects/rotary-club-tupa-capa.jpg',
     imageWebpSrc: '/projects/rotary-club-tupa-capa.webp',
     imageWidth: 1280,
@@ -100,9 +110,12 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
     year: '2026',
     aspectClass: 'aspect-square',
     widthClass: 'w-[96px] sm:w-[104px] md:w-[112px] lg:w-[124px]',
+    mobileWidthClass: 'w-[52vw] max-w-[205px]',
     depth: 'back',
     leftBaseVw: 136,
+    mobileLeftBaseVw: 194,
     topPct: '9%',
+    mobileTopPct: '28%',
   },
   {
     id: 'projeto-03',
@@ -112,9 +125,12 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
     year: '2026',
     aspectClass: 'aspect-[4/5]',
     widthClass: 'w-[194px] sm:w-[214px] md:w-[234px] lg:w-[260px]',
+    mobileWidthClass: 'w-[66vw] max-w-[258px]',
     depth: 'front',
     leftBaseVw: 180,
+    mobileLeftBaseVw: 260,
     topPct: '13%',
+    mobileTopPct: '12%',
     videoSrc: '/projects/ferramentas-tecnologia-motion.mp4',
     videoPosterSrc: '/projects/ferramentas-tecnologia-poster.webp',
     footnote:
@@ -128,9 +144,12 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
     year: '2026',
     aspectClass: 'aspect-square',
     widthClass: 'w-[96px] sm:w-[104px] md:w-[112px] lg:w-[122px]',
+    mobileWidthClass: 'w-[52vw] max-w-[205px]',
     depth: 'back',
     leftBaseVw: 214,
+    mobileLeftBaseVw: 340,
     topPct: '8%',
+    mobileTopPct: '28%',
   },
   {
     id: 'projeto-05',
@@ -140,9 +159,12 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
     year: '2026',
     aspectClass: 'aspect-square',
     widthClass: 'w-[128px] sm:w-[140px] md:w-[150px] lg:w-[168px]',
+    mobileWidthClass: 'w-[58vw] max-w-[225px]',
     depth: 'mid',
     leftBaseVw: 248,
+    mobileLeftBaseVw: 406,
     topPct: '48%',
+    mobileTopPct: '24%',
   },
   {
     id: 'projeto-06',
@@ -152,9 +174,12 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
     year: '2026',
     aspectClass: 'aspect-[4/5]',
     widthClass: 'w-[96px] sm:w-[104px] md:w-[112px] lg:w-[124px]',
+    mobileWidthClass: 'w-[54vw] max-w-[215px]',
     depth: 'back',
     leftBaseVw: 270,
+    mobileLeftBaseVw: 478,
     topPct: '54%',
+    mobileTopPct: '20%',
   },
   {
     id: 'projeto-07',
@@ -164,9 +189,12 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
     year: '2026',
     aspectClass: 'aspect-[4/5]',
     widthClass: 'w-[104px] sm:w-[114px] md:w-[124px] lg:w-[138px]',
+    mobileWidthClass: 'w-[54vw] max-w-[215px]',
     depth: 'mid',
     leftBaseVw: 308,
+    mobileLeftBaseVw: 546,
     topPct: '8%',
+    mobileTopPct: '20%',
   },
   {
     id: 'projeto-08',
@@ -176,9 +204,12 @@ export const PROJECT_SLOTS: ProjectSlot[] = [
     year: '2026',
     aspectClass: 'aspect-[10/11]',
     widthClass: 'w-[196px] sm:w-[220px] md:w-[240px] lg:w-[272px]',
+    mobileWidthClass: 'w-[68vw] max-w-[266px]',
     depth: 'front',
     leftBaseVw: 350,
+    mobileLeftBaseVw: 614,
     topPct: '11%',
+    mobileTopPct: '15%',
     footnote:
       'Cada entrega combina estratégia, estética minimalista e execução precisa para gerar presença real.',
   },
@@ -192,6 +223,7 @@ interface ParallaxCardProps {
   isHovered: boolean;
   hasAnyHover: boolean;
   isSectionNear: boolean;
+  isMobile: boolean;
   onHoverStart: () => void;
   onHoverEnd: () => void;
   onSelect: () => void;
@@ -205,6 +237,7 @@ const ParallaxProjectCard = memo(function ParallaxProjectCard({
   isHovered,
   hasAnyHover,
   isSectionNear,
+  isMobile,
   onHoverStart,
   onHoverEnd,
   onSelect,
@@ -228,20 +261,22 @@ const ParallaxProjectCard = memo(function ParallaxProjectCard({
     }
   }, [hasLoadedVideo, isSectionNear, project.videoSrc]);
 
-  // Horizontal parallax travel at layer-specific speed
-  const left = useTransform(progressMV, (p) => `${project.leftBaseVw - p * cfg.travelVw}vw`);
+  // Horizontal parallax travel at layer-specific speed (mobile uses guaranteed non-overlapping panorama spacing)
+  const baseVw = isMobile ? project.mobileLeftBaseVw : project.leftBaseVw;
+  const travelVw = isMobile ? cfg.mobileTravelVw : cfg.travelVw;
+  const left = useTransform(progressMV, (p) => `${baseVw - p * travelVw}vw`);
 
   // Gentle vertical settle as cards glide in
-  const entryY = useTransform(progressMV, [0, 0.2], [cfg.entryY, 0]);
+  const entryY = useTransform(progressMV, [0, 0.2], [isMobile ? cfg.entryY * 0.55 : cfg.entryY, 0]);
 
-  // Subtle depth-scaled pointer parallax
-  const pointerX = useTransform(mouseX, (v) => v * cfg.pointerFactor);
-  const pointerY = useTransform(mouseY, (v) => v * (cfg.pointerFactor * 0.7));
+  // Subtle depth-scaled pointer parallax (disabled on touch/mobile so cards never drift into neighbors)
+  const pointerX = useTransform(mouseX, (v) => (isMobile ? 0 : v * cfg.pointerFactor));
+  const pointerY = useTransform(mouseY, (v) => (isMobile ? 0 : v * (cfg.pointerFactor * 0.7)));
 
   const y = useTransform([entryY, pointerY], ([ey, py]: number[]) => ey + py);
 
   const hasMedia = Boolean(project.imageSrc || project.videoSrc);
-  const baseRestOpacity = hasMedia ? 1 : cfg.restOpacity;
+  const baseRestOpacity = hasMedia ? 1 : isMobile ? Math.max(0.78, cfg.restOpacity) : cfg.restOpacity;
   const computedOpacity = hasAnyHover
     ? isHovered
       ? 1
@@ -253,11 +288,11 @@ const ParallaxProjectCard = memo(function ParallaxProjectCard({
       data-depth={project.depth}
       style={{
         left,
-        top: project.topPct,
+        top: isMobile ? project.mobileTopPct : project.topPct,
         x: pointerX,
         y,
       }}
-      className={`absolute ${cfg.zClass} ${project.widthClass} will-change-transform`}
+      className={`absolute ${cfg.zClass} ${isMobile ? project.mobileWidthClass : project.widthClass} will-change-transform`}
     >
       <motion.button
         type="button"
@@ -398,6 +433,17 @@ function FourthPage({
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [expandedProject, setExpandedProject] = useState<ProjectSlot | null>(null);
   const [isDraggingStage, setIsDraggingStage] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false,
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   const cinemaActiveRef = useRef(false);
   const cinemaCruiseElapsedRef = useRef(0);
@@ -474,6 +520,8 @@ function FourthPage({
   }, [expandedProject]);
 
   const handleStagePointerDown = (e: ReactPointerEvent<HTMLElement>) => {
+    // Touch swipes are handled seamlessly by Index's unified touch-drag engine across all 7 pages
+    if (e.pointerType === 'touch') return;
     const target = e.target as HTMLElement;
     if (target.closest('button')) return;
     cinemaActiveRef.current = false;
@@ -486,7 +534,8 @@ function FourthPage({
   };
 
   const handleStagePointerMove = (e: ReactPointerEvent<HTMLElement>) => {
-    if (!reducedMotion) {
+    if (e.pointerType === 'touch') return;
+    if (!reducedMotion && !isMobile) {
       const rect = e.currentTarget.getBoundingClientRect();
       const nx = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
       const ny = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
@@ -527,7 +576,7 @@ function FourthPage({
         rawMouseY.set(0);
         handleStagePointerUp();
       }}
-      className={`relative h-screen w-screen min-w-[100vw] shrink-0 overflow-hidden bg-[#0a0a0a] select-none ${
+      className={`relative h-[100dvh] w-screen min-w-[100vw] shrink-0 overflow-hidden bg-[#0a0a0a] select-none ${
         isDraggingStage ? 'cursor-grabbing' : 'cursor-grab'
       }`}
     >
@@ -572,8 +621,13 @@ function FourthPage({
             isHovered={hoveredId === project.id}
             hasAnyHover={hoveredId !== null}
             isSectionNear={isSectionNear}
-            onHoverStart={() => setHoveredId(project.id)}
-            onHoverEnd={() => setHoveredId((prev) => (prev === project.id ? null : prev))}
+            isMobile={isMobile}
+            onHoverStart={() => {
+              if (!isMobile) setHoveredId(project.id);
+            }}
+            onHoverEnd={() => {
+              if (!isMobile) setHoveredId((prev) => (prev === project.id ? null : prev));
+            }}
             onSelect={() => {
               if (dragMovedRef.current) return;
               cinemaActiveRef.current = false;
@@ -590,12 +644,15 @@ function FourthPage({
       <AnimatePresence>
         {expandedProject && (expandedProject.imageSrc || expandedProject.videoSrc) && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            data-touch-ignore="true"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: FLUID_EASE }}
             onClick={() => setExpandedProject(null)}
-            className="fixed inset-0 z-50 bg-[#0a0a0a]/95 flex items-center justify-center p-6 sm:p-12 cursor-zoom-out"
+            className="fixed inset-0 z-50 bg-[#0a0a0a]/95 flex items-center justify-center p-5 sm:p-12 cursor-zoom-out"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
