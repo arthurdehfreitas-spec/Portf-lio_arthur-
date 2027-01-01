@@ -195,10 +195,6 @@ export default function HeroIntro({ onRevealHero, onComplete }: HeroIntroProps) 
             transition={{ duration: 0.75, ease: FLUID_EASE }}
             className="relative z-20 flex flex-col items-center text-center"
           >
-            <span className="text-[10px] sm:text-[11px] tracking-[0.34em] uppercase text-[#C8A98E] mb-7">
-              Arthur · Portfólio
-            </span>
-
             <button
               type="button"
               onClick={() => handleEnter(true)}
