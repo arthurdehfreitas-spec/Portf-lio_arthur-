@@ -318,10 +318,10 @@ const ParallaxProjectCard = memo(function ParallaxProjectCard({
         <div
           className={`relative w-full ${project.aspectClass} rounded-lg overflow-hidden transition-colors duration-400 ${
             isHovered
-              ? 'bg-[#171719] border border-white/45'
+              ? 'bg-[#2B4941] border border-white/45'
               : project.depth === 'front'
-                ? 'bg-[#141416] border border-white/22'
-                : 'bg-[#111113] border border-white/12'
+                ? 'bg-[#243E37] border border-white/22'
+                : 'bg-[#192D28] border border-white/12'
           }`}
         >
           {project.videoSrc ? (
@@ -576,7 +576,7 @@ function FourthPage({
         rawMouseY.set(0);
         handleStagePointerUp();
       }}
-      className={`relative h-[100dvh] w-screen min-w-[100vw] shrink-0 overflow-hidden bg-[#0a0a0a] select-none ${
+      className={`relative h-[100dvh] w-screen min-w-[100vw] shrink-0 overflow-hidden bg-[#1E352F] select-none ${
         isDraggingStage ? 'cursor-grabbing' : 'cursor-grab'
       }`}
     >
@@ -652,7 +652,7 @@ function FourthPage({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: FLUID_EASE }}
             onClick={() => setExpandedProject(null)}
-            className="fixed inset-0 z-50 bg-[#0a0a0a]/95 flex items-center justify-center p-5 sm:p-12 cursor-zoom-out"
+            className="fixed inset-0 z-50 bg-[#1E352F]/95 flex items-center justify-center p-5 sm:p-12 cursor-zoom-out"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}

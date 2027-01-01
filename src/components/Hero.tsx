@@ -81,9 +81,9 @@ function Hero({
               type="button"
               onClick={onStartMovie}
               disabled={!heroVisible}
-              className="group inline-flex items-center gap-3.5 pl-4 pr-6 py-3 rounded-full border border-white/25 bg-white/[0.05] hover:bg-white hover:border-white text-white hover:text-[#0a0a0a] transition-all duration-300"
+              className="group inline-flex items-center gap-3.5 pl-4 pr-6 py-3 rounded-full border border-white/25 bg-white/[0.05] hover:bg-white hover:border-white text-white hover:text-[#1E352F] transition-all duration-300"
             >
-              <span className="w-7 h-7 rounded-full bg-white text-[#0a0a0a] group-hover:bg-[#0a0a0a] group-hover:text-white flex items-center justify-center transition-colors duration-300">
+              <span className="w-7 h-7 rounded-full bg-white text-[#1E352F] group-hover:bg-[#1E352F] group-hover:text-white flex items-center justify-center transition-colors duration-300">
                 <svg
                   viewBox="0 0 16 16"
                   fill="currentColor"

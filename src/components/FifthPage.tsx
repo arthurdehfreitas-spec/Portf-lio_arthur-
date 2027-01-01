@@ -338,8 +338,8 @@ const FloatingTile = memo(function FloatingTile({
             transition={{ duration: 0.38, ease: FLUID_EASE }}
             className={`relative flex flex-col items-center justify-center select-none transition-colors duration-300 focus:outline-none ${SIZE_CLASSES[tile.size]} ${
               isHovered
-                ? 'bg-[#1a1a1a] border border-white/50'
-                : 'bg-[#121212] border border-white/14 hover:border-white/40'
+                ? 'bg-[#2A4840] border border-white/50'
+                : 'bg-[#182C27] border border-white/14 hover:border-white/40'
             } ${hasAnyHover && !isHovered ? 'opacity-55' : 'opacity-100'}`}
           >
             <img
@@ -467,7 +467,7 @@ function FifthPage({
       aria-label="Quinta página — Ferramentas"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative h-[100dvh] w-screen min-w-[100vw] shrink-0 overflow-hidden bg-[#0a0a0a] flex items-center justify-center"
+      className="relative h-[100dvh] w-screen min-w-[100vw] shrink-0 overflow-hidden bg-[#1E352F] flex items-center justify-center"
     >
       <motion.div
         style={{ opacity: contentOpacity, scale: contentScale }}

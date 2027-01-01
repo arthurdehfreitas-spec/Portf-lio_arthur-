@@ -330,20 +330,20 @@ export default function FinaleCurtainTransition({
         // Gentle overhead stage spotlight focus brighter toward center stage
         const stageFocus = 0.78 + 0.44 * Math.exp(-Math.pow((1 - u) * 1.45, 2));
 
-        // Monochrome cinema velvet palette: deep #040405 crevices -> #404046 silky lit crests
+        // Deep forest-emerald velvet palette harmonizing with #1E352F: #091310 crevices -> #2F534A silky lit crests
         const rawIntensity = (keyLight * 34 + fillLight * 18 + velvetSpec + fresnel) * valleyAO * stageFocus;
-        const lumTop = Math.min(68, Math.max(4, Math.round(4 + rawIntensity * 1.06)));
-        const lumMid = Math.min(54, Math.max(3, Math.round(3 + rawIntensity * 0.85)));
-        const lumBot = Math.min(30, Math.max(2, Math.round(2 + rawIntensity * 0.46)));
+        const lumTop = Math.min(78, Math.max(8, Math.round(8 + rawIntensity * 1.15)));
+        const lumMid = Math.min(62, Math.max(6, Math.round(6 + rawIntensity * 0.92)));
+        const lumBot = Math.min(36, Math.max(4, Math.round(4 + rawIntensity * 0.52)));
+
+        const toForest = (l: number) =>
+          `rgb(${Math.round(l * 0.58)}, ${Math.min(255, Math.round(l * 1.02))}, ${Math.min(255, Math.round(l * 0.9))})`;
 
         const stripGrad = ctx.createLinearGradient(0, 0, 0, height);
-        stripGrad.addColorStop(
-          0,
-          `rgb(${Math.round(lumTop * 0.42)}, ${Math.round(lumTop * 0.42)}, ${Math.round(lumTop * 0.45)})`,
-        );
-        stripGrad.addColorStop(0.17, `rgb(${lumTop}, ${lumTop}, ${Math.min(255, lumTop + 3)})`);
-        stripGrad.addColorStop(0.56, `rgb(${lumMid}, ${lumMid}, ${Math.min(255, lumMid + 2)})`);
-        stripGrad.addColorStop(1, `rgb(${lumBot}, ${lumBot}, ${Math.min(255, lumBot + 1)})`);
+        stripGrad.addColorStop(0, toForest(lumTop * 0.45));
+        stripGrad.addColorStop(0.17, toForest(lumTop));
+        stripGrad.addColorStop(0.56, toForest(lumMid));
+        stripGrad.addColorStop(1, toForest(lumBot));
 
         ctx.beginPath();
         const baseA = i * (rows + 1);
@@ -743,7 +743,7 @@ export default function FinaleCurtainTransition({
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUpOrCancel}
             onPointerCancel={handlePointerUpOrCancel}
-            className={`relative w-[276px] sm:w-[324px] h-[54px] rounded-full border bg-[#0c0c0d]/85 backdrop-blur-sm touch-none cursor-grab active:cursor-grabbing overflow-hidden transition-colors duration-300 ${
+            className={`relative w-[276px] sm:w-[324px] h-[54px] rounded-full border bg-[#162823]/85 backdrop-blur-sm touch-none cursor-grab active:cursor-grabbing overflow-hidden transition-colors duration-300 ${
               isInteracting
                 ? 'border-white/60'
                 : nudgeHint
@@ -779,7 +779,7 @@ export default function FinaleCurtainTransition({
               }}
               animate={{ scale: isInteracting ? 1.07 : nudgeHint ? 1.05 : 1 }}
               transition={{ duration: 0.25, ease: FLUID_EASE }}
-              className="pointer-events-none absolute rounded-full bg-white text-[#0a0a0a] flex items-center justify-center will-change-transform"
+              className="pointer-events-none absolute rounded-full bg-white text-[#1E352F] flex items-center justify-center will-change-transform"
             >
               <motion.svg
                 viewBox="0 0 16 16"

@@ -593,7 +593,7 @@ function SixthPage({
       ref={sectionRef}
       id="certificates"
       aria-label="Sexta página — Certificados e Formação"
-      className="relative h-[100dvh] w-screen min-w-[100vw] shrink-0 overflow-hidden bg-[#0a0a0a] flex items-center justify-center px-5 sm:px-10 md:px-14 lg:px-20 pt-3 pb-16 md:pt-0 md:pb-12"
+      className="relative h-[100dvh] w-screen min-w-[100vw] shrink-0 overflow-hidden bg-[#1E352F] flex items-center justify-center px-5 sm:px-10 md:px-14 lg:px-20 pt-3 pb-16 md:pt-0 md:pb-12"
     >
       {/* Recedes smoothly into depth as Page 7 (Contato) rises vertically from the bottom */}
       <motion.div
@@ -693,7 +693,7 @@ function SixthPage({
                       {/* Subtle hover zoom cue on the active front diploma */}
                       {isFront && (
                         <div className="pointer-events-none absolute inset-0 bg-black/0 group-hover:bg-black/[0.06] transition-colors duration-300 flex items-end justify-end p-3">
-                          <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 px-2.5 py-1 rounded-full bg-[#0a0a0a]/85 text-white text-[9px] tracking-[0.22em] uppercase">
+                          <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 px-2.5 py-1 rounded-full bg-[#1E352F]/90 text-white text-[9px] tracking-[0.22em] uppercase">
                             Ampliar ↗
                           </span>
                         </div>
@@ -825,7 +825,7 @@ function SixthPage({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: FLUID_EASE }}
             onClick={() => setLightboxItem(null)}
-            className="fixed inset-0 z-50 bg-[#0a0a0a]/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-10"
+            className="fixed inset-0 z-50 bg-[#1E352F]/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-10"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.94, y: 14 }}

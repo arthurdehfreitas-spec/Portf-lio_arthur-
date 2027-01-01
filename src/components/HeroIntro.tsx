@@ -170,7 +170,7 @@ export default function HeroIntro({ onRevealHero, onComplete }: HeroIntroProps) 
         initial={{ opacity: 1 }}
         animate={{ opacity: phase === 'zoom' ? 0 : 1 }}
         transition={{ duration: 1.1, ease: FLUID_EASE }}
-        className="absolute inset-0 bg-[#0a0a0a]"
+        className="absolute inset-0 bg-[#1E352F]"
       />
 
       {/* Stationary warm off-white backdrop — NEVER scales/comes forward, softly fades away in place */}
@@ -202,7 +202,7 @@ export default function HeroIntro({ onRevealHero, onComplete }: HeroIntroProps) 
             <button
               type="button"
               onClick={() => handleEnter(true)}
-              className="group inline-flex items-center gap-4 pl-5 pr-7 py-3.5 rounded-full border border-white/25 bg-white/[0.04] hover:bg-white hover:border-white text-white hover:text-[#0a0a0a] transition-all duration-300"
+              className="group inline-flex items-center gap-4 pl-5 pr-7 py-3.5 rounded-full border border-white/25 bg-white/[0.04] hover:bg-white hover:border-white text-white hover:text-[#1E352F] transition-all duration-300"
             >
               {/* Animated minimalist 3-bar sound icon (GPU scaleY, zero layout recalc) */}
               <span
@@ -263,12 +263,12 @@ export default function HeroIntro({ onRevealHero, onComplete }: HeroIntroProps) 
         {isGreetingVisible && (
           <motion.div
             key="greeting-stage"
-            initial={{ opacity: 0, scale: 1.55, filter: 'blur(14px)', color: '#0a0a0a' }}
+            initial={{ opacity: 0, scale: 1.55, filter: 'blur(14px)', color: '#1E352F' }}
             animate={
               phase === 'lead'
-                ? { opacity: 1, scale: 1.65, filter: 'blur(0px)', color: '#0a0a0a' }
+                ? { opacity: 1, scale: 1.65, filter: 'blur(0px)', color: '#1E352F' }
                 : phase === 'type'
-                  ? { opacity: 1, scale: 1, filter: 'blur(0px)', color: '#0a0a0a' }
+                  ? { opacity: 1, scale: 1, filter: 'blur(0px)', color: '#1E352F' }
                   : {
                       opacity: 0,
                       scale: 2.15,

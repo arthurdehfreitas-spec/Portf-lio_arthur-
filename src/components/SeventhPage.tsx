@@ -86,7 +86,7 @@ function SeventhPage({
       aria-label="Sétima página — Contato"
       aria-hidden={!isVisible}
       style={{ y: sheetY }}
-      className={`fixed inset-0 z-20 h-[100dvh] w-screen overflow-hidden bg-[#0a0a0a] flex items-center justify-center px-5 sm:px-10 md:px-14 lg:px-20 pb-20 md:pb-14 will-change-transform ${
+      className={`fixed inset-0 z-20 h-[100dvh] w-screen overflow-hidden bg-[#1E352F] flex items-center justify-center px-5 sm:px-10 md:px-14 lg:px-20 pb-20 md:pb-14 will-change-transform ${
         isVisible ? 'pointer-events-auto' : 'pointer-events-none'
       }`}
     >

@@ -23,7 +23,7 @@ const SixthPage = lazy(loadSixthPage);
 const SeventhPage = lazy(loadSeventhPage);
 const FinaleCurtainTransition = lazy(loadFinaleCurtain);
 
-const PAGE_FALLBACK = <section className="h-[100dvh] w-screen min-w-[100vw] shrink-0 bg-[#0a0a0a]" />;
+const PAGE_FALLBACK = <section className="h-[100dvh] w-screen min-w-[100vw] shrink-0 bg-[#1E352F]" />;
 
 type MovieStatus = 'idle' | 'playing' | 'paused' | 'ended';
 type FinaleCurtainStage = 'hidden' | 'closed' | 'opening';
@@ -1116,7 +1116,7 @@ export default function Index() {
       : 0;
 
   return (
-    <div className="relative h-[100dvh] w-screen overflow-hidden bg-[#0a0a0a] text-foreground">
+    <div className="relative h-[100dvh] w-screen overflow-hidden bg-[#1E352F] text-foreground">
       <GrainOverlay />
 
       {/* Cinema widescreen letterbox bars (GPU scaleY transform, zero layout thrash) */}
@@ -1125,17 +1125,17 @@ export default function Index() {
         initial={false}
         animate={{ scaleY: letterboxScaleY }}
         transition={{ duration: 0.95, ease: FLUID_EASE }}
-        className="pointer-events-none fixed top-0 inset-x-0 z-40 h-[42px] origin-top bg-black will-change-transform"
+        className="pointer-events-none fixed top-0 inset-x-0 z-40 h-[42px] origin-top bg-[#13231F] will-change-transform"
       />
       <motion.div
         aria-hidden="true"
         initial={false}
         animate={{ scaleY: letterboxScaleY }}
         transition={{ duration: 0.95, ease: FLUID_EASE }}
-        className="pointer-events-none fixed bottom-0 inset-x-0 z-40 h-[42px] origin-bottom bg-black will-change-transform"
+        className="pointer-events-none fixed bottom-0 inset-x-0 z-40 h-[42px] origin-bottom bg-[#13231F] will-change-transform"
       />
 
-      {/* 100% opaque solid #0a0a0a blackout screen: one continuous silky dip-in (0.72s) and uninterrupted veil lift (1.05s) */}
+      {/* 100% opaque solid #1E352F blackout screen: one continuous silky dip-in (0.72s) and uninterrupted veil lift (1.05s) */}
       <motion.div
         aria-hidden="true"
         initial={false}
@@ -1144,7 +1144,7 @@ export default function Index() {
           duration: isCurtainClosed ? 0.72 : 1.05,
           ease: isCurtainClosed ? CURTAIN_IN_EASE : FLUID_EASE,
         }}
-        className="pointer-events-none fixed inset-0 z-30 bg-[#0a0a0a] will-change-[opacity]"
+        className="pointer-events-none fixed inset-0 z-30 bg-[#1E352F] will-change-[opacity]"
       />
 
       {/* Minimalist floating Cinema Chapter Slate on pure solid black (staggered entrance, zero-delay silky exit) */}
@@ -1341,7 +1341,7 @@ export default function Index() {
         animate={{ opacity: showPageIndicator ? 1 : 0 }}
         transition={{ duration: 0.45, ease: FLUID_EASE }}
         aria-label="Indicador de páginas"
-        className={`fixed bottom-4 left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:bottom-8 md:right-10 z-50 flex items-center gap-0.5 md:gap-2.5 px-2.5 py-1 md:p-0 rounded-full bg-[#0a0a0a]/75 backdrop-blur-sm border border-white/10 md:bg-transparent md:backdrop-blur-none md:border-0 ${
+        className={`fixed bottom-4 left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:bottom-8 md:right-10 z-50 flex items-center gap-0.5 md:gap-2.5 px-2.5 py-1 md:p-0 rounded-full bg-[#1E352F]/80 backdrop-blur-sm border border-white/10 md:bg-transparent md:backdrop-blur-none md:border-0 ${
           showPageIndicator ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
       >
