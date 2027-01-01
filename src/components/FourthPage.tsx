@@ -590,9 +590,6 @@ function FourthPage({
         }}
         className="pointer-events-none absolute inset-0 z-[15] flex flex-col items-center justify-center text-center px-6 will-change-transform"
       >
-        <span className="text-[10px] sm:text-[11px] tracking-[0.32em] uppercase text-[#C8A98E] mb-3">
-          Portfólio · Projetos
-        </span>
         <h2 className="font-display text-[clamp(2.8rem,6.6vw,5.6rem)] leading-[0.9] tracking-tight text-[#FAF8F5]">
           PROJETOS
           <br />
