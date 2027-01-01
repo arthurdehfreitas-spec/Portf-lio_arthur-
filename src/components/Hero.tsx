@@ -54,6 +54,7 @@ function Hero({
             className="origin-left will-change-transform"
           >
             <h1 className="font-display leading-none tracking-tighter text-[15vw] sm:text-[12vw] md:text-hero">
+              <span className="block text-white">TECNOLOGIA</span>
               <span className="block text-white">MARKETING</span>
               <span className="block text-white">E DESIGN</span>
             </h1>
