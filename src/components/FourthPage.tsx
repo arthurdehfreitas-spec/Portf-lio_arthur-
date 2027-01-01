@@ -309,19 +309,19 @@ const ParallaxProjectCard = memo(function ParallaxProjectCard({
         className="group relative w-full flex flex-col text-left focus:outline-none"
       >
         {/* Top micro-metadata label */}
-        <div className="mb-1.5 flex items-center justify-between gap-2 px-0.5 text-[8px] sm:text-[9px] tracking-[0.22em] uppercase text-white/40 group-hover:text-white/80 transition-colors duration-300">
+        <div className="mb-1.5 flex items-center justify-between gap-2 px-0.5 text-[8px] sm:text-[9px] tracking-[0.22em] uppercase text-[#C8A98E]/80 group-hover:text-[#FAF8F5] transition-colors duration-300">
           <span className="truncate">{project.title}</span>
-          <span className="tabular-nums shrink-0 opacity-70">{project.year}</span>
+          <span className="tabular-nums shrink-0 opacity-75">{project.year}</span>
         </div>
 
         {/* Minimalist frame ready for Arthur's project images */}
         <div
           className={`relative w-full ${project.aspectClass} rounded-lg overflow-hidden transition-colors duration-400 ${
             isHovered
-              ? 'bg-[#2B4941] border border-white/45'
+              ? 'bg-[#2B4941] border border-[#C8A98E]'
               : project.depth === 'front'
-                ? 'bg-[#243E37] border border-white/22'
-                : 'bg-[#192D28] border border-white/12'
+                ? 'bg-[#243E37] border border-[#C8A98E]/35'
+                : 'bg-[#192D28] border border-[#C8A98E]/20'
           }`}
         >
           {project.videoSrc ? (
@@ -357,19 +357,19 @@ const ParallaxProjectCard = memo(function ParallaxProjectCard({
             <div className="relative w-full h-full flex flex-col items-center justify-center p-3 text-center select-none">
               <span
                 aria-hidden="true"
-                className="absolute top-2.5 left-2.5 w-2 h-2 border-t border-l border-white/20"
+                className="absolute top-2.5 left-2.5 w-2 h-2 border-t border-l border-[#C8A98E]/40"
               />
               <span
                 aria-hidden="true"
-                className="absolute top-2.5 right-2.5 w-2 h-2 border-t border-r border-white/20"
+                className="absolute top-2.5 right-2.5 w-2 h-2 border-t border-r border-[#C8A98E]/40"
               />
               <span
                 aria-hidden="true"
-                className="absolute bottom-2.5 left-2.5 w-2 h-2 border-b border-l border-white/20"
+                className="absolute bottom-2.5 left-2.5 w-2 h-2 border-b border-l border-[#C8A98E]/40"
               />
               <span
                 aria-hidden="true"
-                className="absolute bottom-2.5 right-2.5 w-2 h-2 border-b border-r border-white/20"
+                className="absolute bottom-2.5 right-2.5 w-2 h-2 border-b border-r border-[#C8A98E]/40"
               />
 
               <span
@@ -379,17 +379,17 @@ const ParallaxProjectCard = memo(function ParallaxProjectCard({
                     : project.depth === 'mid'
                       ? 'text-3xl sm:text-4xl'
                       : 'text-2xl sm:text-3xl'
-                } ${isHovered ? 'text-white/90' : 'text-white/28'}`}
+                } ${isHovered ? 'text-[#FAF8F5]' : 'text-[#C8A98E]/45'}`}
               >
                 {project.number}
               </span>
 
-              <span className="mt-2 text-[8px] sm:text-[9px] tracking-[0.22em] uppercase text-white/40 group-hover:text-white/70 transition-colors">
+              <span className="mt-2 text-[8px] sm:text-[9px] tracking-[0.22em] uppercase text-[#C8A98E]/70 group-hover:text-[#FAF8F5] transition-colors">
                 {project.category}
               </span>
 
               {project.depth === 'front' && (
-                <span className="mt-1.5 text-[8px] tracking-[0.2em] uppercase text-white/25">
+                <span className="mt-1.5 text-[8px] tracking-[0.2em] uppercase text-[#FAF8F5]/35">
                   Espaço para imagem
                 </span>
               )}
@@ -398,7 +398,7 @@ const ParallaxProjectCard = memo(function ParallaxProjectCard({
         </div>
 
         {project.footnote && (
-          <p className="mt-2.5 text-[10px] sm:text-[11px] font-light leading-relaxed text-white/55 max-w-[92%]">
+          <p className="mt-2.5 text-[10px] sm:text-[11px] font-light leading-relaxed text-[#FAF8F5]/75 max-w-[92%]">
             {project.footnote}
           </p>
         )}
@@ -590,22 +590,22 @@ function FourthPage({
         }}
         className="pointer-events-none absolute inset-0 z-[15] flex flex-col items-center justify-center text-center px-6 will-change-transform"
       >
-        <span className="text-[10px] sm:text-[11px] tracking-[0.32em] uppercase text-white/45 mb-3">
+        <span className="text-[10px] sm:text-[11px] tracking-[0.32em] uppercase text-[#C8A98E] mb-3">
           Portfólio · Projetos
         </span>
-        <h2 className="font-display text-[clamp(2.8rem,6.6vw,5.6rem)] leading-[0.9] tracking-tight text-white">
+        <h2 className="font-display text-[clamp(2.8rem,6.6vw,5.6rem)] leading-[0.9] tracking-tight text-[#FAF8F5]">
           PROJETOS
           <br />
           EM FOCO
           <br />
-          <span className="text-white/55">SELECIONADOS</span>
+          <span className="text-[#C8A98E]">SELECIONADOS</span>
         </h2>
 
-        <div className="w-7 h-px bg-white/25 mt-5 mb-3.5" />
+        <div className="w-7 h-px bg-[#C8A98E]/55 mt-5 mb-3.5" />
 
-        <p className="text-[11px] sm:text-xs font-light leading-relaxed text-white/60 max-w-[310px] sm:max-w-[350px]">
+        <p className="text-[11px] sm:text-xs font-light leading-relaxed text-[#FAF8F5]/75 max-w-[310px] sm:max-w-[350px]">
           Não importa o tamanho do desafio — cada projeto é construído para unir{' '}
-          <span className="text-white/95 italic">estratégia</span>, clareza e impacto visual.
+          <span className="text-[#C8A98E] italic">estratégia</span>, clareza e impacto visual.
         </p>
       </motion.div>
 
@@ -671,7 +671,7 @@ function FourthPage({
                   muted
                   playsInline
                   controls
-                  className="max-h-[78vh] max-w-full object-contain rounded-xl border border-white/10"
+                  className="max-h-[78vh] max-w-full object-contain rounded-xl border border-[#C8A98E]/25"
                 />
               ) : (
                 <picture className="w-full flex justify-center">
@@ -684,22 +684,22 @@ function FourthPage({
                     width={expandedProject.imageWidth ?? 1280}
                     height={expandedProject.imageHeight ?? 720}
                     decoding="async"
-                    className="w-full max-h-[78vh] object-contain rounded-xl border border-white/10"
+                    className="w-full max-h-[78vh] object-contain rounded-xl border border-[#C8A98E]/25"
                   />
                 </picture>
               )}
-              <div className="w-full mt-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 text-white/70">
+              <div className="w-full mt-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 text-[#FAF8F5]/80">
                 <div className="max-w-2xl">
                   <div>
-                    <span className="text-[10px] tracking-[0.22em] uppercase text-white/40 mr-3">
+                    <span className="text-[10px] tracking-[0.22em] uppercase text-[#C8A98E] mr-3">
                       {expandedProject.number}
                     </span>
-                    <span className="font-display text-2xl tracking-tight text-white">
+                    <span className="font-display text-2xl tracking-tight text-[#FAF8F5]">
                       {expandedProject.title}
                     </span>
                   </div>
                   {expandedProject.footnote && (
-                    <p className="mt-1.5 text-xs sm:text-sm font-light leading-relaxed text-white/60">
+                    <p className="mt-1.5 text-xs sm:text-sm font-light leading-relaxed text-[#FAF8F5]/75">
                       {expandedProject.footnote}
                     </p>
                   )}
@@ -707,7 +707,7 @@ function FourthPage({
                 <button
                   type="button"
                   onClick={() => setExpandedProject(null)}
-                  className="self-start text-[11px] tracking-[0.22em] uppercase text-white/60 hover:text-white transition-colors shrink-0"
+                  className="self-start text-[11px] tracking-[0.22em] uppercase text-[#C8A98E] hover:text-[#FAF8F5] transition-colors shrink-0"
                 >
                   Fechar ×
                 </button>

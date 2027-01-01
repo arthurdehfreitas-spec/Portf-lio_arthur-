@@ -1171,7 +1171,7 @@ export default function Index() {
                 y: -8,
                 transition: { duration: 0.4, ease: TEXT_OUT_EASE },
               }}
-              className="text-[10px] sm:text-[11px] uppercase text-white/50 mb-3 will-change-transform"
+              className="text-[10px] sm:text-[11px] uppercase text-[#C8A98E] mb-3 will-change-transform"
             >
               {cinemaSlate.chapter}
             </motion.span>
@@ -1191,7 +1191,7 @@ export default function Index() {
                 filter: 'blur(6px)',
                 transition: { duration: 0.48, ease: TEXT_OUT_EASE },
               }}
-              className="font-display text-4xl sm:text-5xl md:text-6xl tracking-tight text-white leading-none will-change-transform"
+              className="font-display text-4xl sm:text-5xl md:text-6xl tracking-tight text-[#FAF8F5] leading-none will-change-transform"
             >
               {cinemaSlate.title}
             </motion.span>
@@ -1207,7 +1207,7 @@ export default function Index() {
                 opacity: 0,
                 transition: { duration: 0.38, ease: TEXT_OUT_EASE },
               }}
-              className="w-12 h-px bg-white/35 mt-5 origin-center will-change-transform"
+              className="w-12 h-px bg-[#C8A98E]/65 mt-5 origin-center will-change-transform"
             />
           </motion.div>
         )}
@@ -1325,11 +1325,11 @@ export default function Index() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             aria-hidden="true"
-            className="pointer-events-none fixed bottom-0 inset-x-0 z-50 h-[2px] bg-white/10"
+            className="pointer-events-none fixed bottom-0 inset-x-0 z-50 h-[2px] bg-[#C8A98E]/15"
           >
             <motion.div
               style={{ scaleX: movieProgressMV }}
-              className="h-full w-full origin-left bg-white will-change-transform"
+              className="h-full w-full origin-left bg-[#C8A98E] will-change-transform"
             />
           </motion.div>
         )}
@@ -1341,7 +1341,7 @@ export default function Index() {
         animate={{ opacity: showPageIndicator ? 1 : 0 }}
         transition={{ duration: 0.45, ease: FLUID_EASE }}
         aria-label="Indicador de páginas"
-        className={`fixed bottom-4 left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:bottom-8 md:right-10 z-50 flex items-center gap-0.5 md:gap-2.5 px-2.5 py-1 md:p-0 rounded-full bg-[#1E352F]/80 backdrop-blur-sm border border-white/10 md:bg-transparent md:backdrop-blur-none md:border-0 ${
+        className={`fixed bottom-4 left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:bottom-8 md:right-10 z-50 flex items-center gap-0.5 md:gap-2.5 px-2.5 py-1 md:p-0 rounded-full bg-[#1E352F]/85 backdrop-blur-sm border border-[#C8A98E]/25 md:bg-transparent md:backdrop-blur-none md:border-0 ${
           showPageIndicator ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
       >
@@ -1350,7 +1350,7 @@ export default function Index() {
           aria-label="Página anterior"
           disabled={activePage <= 0}
           onClick={() => scrollToPage(Math.max(0, activePage - 1))}
-          className="md:hidden w-7 h-7 flex items-center justify-center text-white/65 disabled:opacity-25 active:text-white transition-colors"
+          className="md:hidden w-7 h-7 flex items-center justify-center text-[#C8A98E] disabled:opacity-25 active:text-[#FAF8F5] transition-colors"
         >
           <svg viewBox="0 0 16 16" fill="none" className="w-3.5 h-3.5" aria-hidden="true">
             <path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -1368,8 +1368,8 @@ export default function Index() {
             <span
               className={`block h-1.5 rounded-full transition-all duration-300 ${
                 activePage === idx
-                  ? 'w-5 md:w-6 bg-white'
-                  : 'w-1.5 bg-white/35 hover:bg-white/65'
+                  ? 'w-5 md:w-6 bg-[#C8A98E]'
+                  : 'w-1.5 bg-[#FAF8F5]/30 hover:bg-[#C8A98E]/75'
               }`}
             />
           </button>
@@ -1380,7 +1380,7 @@ export default function Index() {
           aria-label="Próxima página"
           disabled={activePage >= totalPages - 1}
           onClick={() => scrollToPage(Math.min(totalPages - 1, activePage + 1))}
-          className="md:hidden w-7 h-7 flex items-center justify-center text-white/65 disabled:opacity-25 active:text-white transition-colors"
+          className="md:hidden w-7 h-7 flex items-center justify-center text-[#C8A98E] disabled:opacity-25 active:text-[#FAF8F5] transition-colors"
         >
           <svg viewBox="0 0 16 16" fill="none" className="w-3.5 h-3.5" aria-hidden="true">
             <path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

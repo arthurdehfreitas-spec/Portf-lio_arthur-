@@ -694,7 +694,7 @@ export default function FinaleCurtainTransition({
           initial={{ opacity: 0, y: 10, letterSpacing: '0.5em' }}
           animate={{ opacity: 1, y: 0, letterSpacing: '0.38em' }}
           transition={{ duration: 0.8, delay: 0.45, ease: FLUID_EASE }}
-          className="text-[10px] sm:text-[11px] uppercase text-white/55 mb-3"
+          className="text-[10px] sm:text-[11px] uppercase text-[#C8A98E] mb-3"
         >
           CENA FINAL · 06
         </motion.span>
@@ -703,7 +703,7 @@ export default function FinaleCurtainTransition({
           initial={{ opacity: 0, y: 16, filter: 'blur(8px)' }}
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           transition={{ duration: 0.85, delay: 0.56, ease: FLUID_EASE }}
-          className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-white leading-none"
+          className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-[#FAF8F5] leading-none"
         >
           CONTATO
         </motion.h2>
@@ -712,14 +712,14 @@ export default function FinaleCurtainTransition({
           initial={{ scaleX: 0, opacity: 0 }}
           animate={{ scaleX: 1, opacity: 1 }}
           transition={{ duration: 0.85, delay: 0.68, ease: FLUID_EASE }}
-          className="w-10 h-px bg-white/35 my-5 origin-center"
+          className="w-10 h-px bg-[#C8A98E]/65 my-5 origin-center"
         />
 
         <motion.p
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.76, ease: FLUID_EASE }}
-          className="text-xs sm:text-sm text-white/65 font-light tracking-[0.04em] max-w-xs mb-8 sm:mb-10"
+          className="text-xs sm:text-sm text-[#FAF8F5]/75 font-light tracking-[0.04em] max-w-xs mb-8 sm:mb-10"
         >
           Agora a última cena é sua — abra a cortina para conversar comigo.
         </motion.p>
@@ -745,17 +745,17 @@ export default function FinaleCurtainTransition({
             onPointerCancel={handlePointerUpOrCancel}
             className={`relative w-[276px] sm:w-[324px] h-[54px] rounded-full border bg-[#162823]/85 backdrop-blur-sm touch-none cursor-grab active:cursor-grabbing overflow-hidden transition-colors duration-300 ${
               isInteracting
-                ? 'border-white/60'
+                ? 'border-[#C8A98E]'
                 : nudgeHint
-                  ? 'border-white/55'
-                  : 'border-white/25 hover:border-white/45'
+                  ? 'border-[#C8A98E]/80'
+                  : 'border-[#C8A98E]/40 hover:border-[#C8A98E]/75'
             }`}
           >
-            {/* Subtle white progress trail behind the handle */}
+            {/* Subtle warm champagne progress trail behind the handle */}
             <motion.div
               aria-hidden="true"
               style={{ width: trackFillWidth }}
-              className="pointer-events-none absolute inset-y-0 left-0 bg-white/[0.12]"
+              className="pointer-events-none absolute inset-y-0 left-0 bg-[#C8A98E]/[0.18]"
             />
 
             {/* Centered instruction text that fades out smoothly as you drag/hold */}
@@ -763,12 +763,12 @@ export default function FinaleCurtainTransition({
               style={{ opacity: trackLabelOpacity }}
               className="pointer-events-none absolute inset-0 flex items-center justify-center pl-9 pr-4"
             >
-              <span className="text-[10px] sm:text-[11px] tracking-[0.26em] uppercase text-white/65">
+              <span className="text-[10px] sm:text-[11px] tracking-[0.26em] uppercase text-[#C8A98E]">
                 {nudgeHint ? 'Arraste → ou segure' : 'Arraste ou segure'}
               </span>
             </motion.div>
 
-            {/* Tactile crisp white handle */}
+            {/* Tactile warm ivory handle */}
             <motion.div
               style={{
                 x: handleX,
@@ -779,7 +779,7 @@ export default function FinaleCurtainTransition({
               }}
               animate={{ scale: isInteracting ? 1.07 : nudgeHint ? 1.05 : 1 }}
               transition={{ duration: 0.25, ease: FLUID_EASE }}
-              className="pointer-events-none absolute rounded-full bg-white text-[#1E352F] flex items-center justify-center will-change-transform"
+              className="pointer-events-none absolute rounded-full bg-[#FAF8F5] text-[#1E352F] flex items-center justify-center will-change-transform"
             >
               <motion.svg
                 viewBox="0 0 16 16"

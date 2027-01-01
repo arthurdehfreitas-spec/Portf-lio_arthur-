@@ -4,24 +4,24 @@
 
 :root {
   --background: 164 28% 16%;
-  --foreground: 0 0% 98%;
+  --foreground: 36 33% 97%;
   --card: 164 28% 16%;
-  --card-foreground: 0 0% 98%;
+  --card-foreground: 36 33% 97%;
   --popover: 164 28% 16%;
-  --popover-foreground: 0 0% 98%;
-  --primary: 0 0% 98%;
+  --popover-foreground: 36 33% 97%;
+  --primary: 36 33% 97%;
   --primary-foreground: 164 28% 16%;
   --secondary: 164 27% 20%;
-  --secondary-foreground: 0 0% 98%;
+  --secondary-foreground: 36 33% 97%;
   --muted: 164 16% 42%;
-  --muted-foreground: 164 12% 72%;
-  --accent: 164 20% 53%;
+  --muted-foreground: 28 36% 67%;
+  --accent: 28 36% 67%;
   --accent-foreground: 164 28% 16%;
   --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 164 20% 28%;
-  --input: 164 20% 28%;
-  --ring: 0 0% 98%;
+  --destructive-foreground: 36 33% 97%;
+  --border: 28 24% 38%;
+  --input: 28 24% 38%;
+  --ring: 28 36% 67%;
   --radius: 0.5rem;
 }
 
@@ -50,8 +50,8 @@ body {
 }
 
 ::selection {
-  background-color: rgba(156, 163, 175, 0.3);
-  color: rgb(250, 250, 250);
+  background-color: rgba(200, 169, 142, 0.35);
+  color: #FAF8F5;
 }
 
 .grain-overlay {
@@ -128,12 +128,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(200, 169, 142, 0.34);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.38);
+  background: rgba(200, 169, 142, 0.6);
 }
 
 @media (prefers-reduced-motion: reduce) {

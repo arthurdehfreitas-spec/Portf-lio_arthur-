@@ -338,8 +338,8 @@ const FloatingTile = memo(function FloatingTile({
             transition={{ duration: 0.38, ease: FLUID_EASE }}
             className={`relative flex flex-col items-center justify-center select-none transition-colors duration-300 focus:outline-none ${SIZE_CLASSES[tile.size]} ${
               isHovered
-                ? 'bg-[#2A4840] border border-white/50'
-                : 'bg-[#182C27] border border-white/14 hover:border-white/40'
+                ? 'bg-[#2A4840] border border-[#C8A98E]'
+                : 'bg-[#182C27] border border-[#C8A98E]/25 hover:border-[#C8A98E]/75'
             } ${hasAnyHover && !isHovered ? 'opacity-55' : 'opacity-100'}`}
           >
             <img
@@ -475,15 +475,15 @@ function FifthPage({
       >
         {/* Centerpiece minimalist heading */}
         <div className="relative z-10 flex flex-col items-center text-center px-6 pointer-events-none select-none">
-          <span className="text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-white/45 mb-2.5">
+          <span className="text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-[#C8A98E] mb-2.5">
             Conhecimento
           </span>
 
-          <h2 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-white leading-none">
+          <h2 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-[#FAF8F5] leading-none">
             FERRAMENTAS
           </h2>
 
-          <div className="w-8 h-px bg-white/25 my-3.5" />
+          <div className="w-8 h-px bg-[#C8A98E]/55 my-3.5" />
 
           <div className="h-5 flex items-center justify-center">
             <AnimatePresence mode="wait">
@@ -494,7 +494,7 @@ function FifthPage({
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.25, ease: FLUID_EASE }}
                 className={`text-[10px] sm:text-[11px] tracking-[0.22em] uppercase transition-colors duration-200 ${
-                  activeTile ? 'text-white/90' : 'text-white/45'
+                  activeTile ? 'text-[#FAF8F5]' : 'text-[#C8A98E]/75'
                 }`}
               >
                 {activeTile ? activeTile.name : 'Softwares e plataformas'}
