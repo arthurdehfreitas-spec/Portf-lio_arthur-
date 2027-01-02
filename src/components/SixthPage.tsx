@@ -256,7 +256,7 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
 }) {
   if (cert.imageSrc) {
     return (
-      <div className="relative w-full h-full bg-[#FAF8F5] overflow-hidden">
+      <div className="relative w-full h-full bg-[#f8f6f2] overflow-hidden">
         <img
           src={cert.imageSrc}
           alt={cert.title}
@@ -268,20 +268,20 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
   }
 
   return (
-    <div className="relative w-full h-full overflow-hidden select-none bg-[#FAF8F5] text-[#1E352F] antialiased">
-      {/* Crisp double formal diploma frame on freshly pressed warm cream cardstock */}
+    <div className="relative w-full h-full overflow-hidden select-none bg-[#f8f6f2] text-[#121212] antialiased">
+      {/* Crisp double formal diploma frame on freshly pressed matte ivory cardstock */}
       <div
         className={`relative w-full h-full flex flex-col justify-between ${
           large ? 'p-2.5 sm:p-5' : 'p-1.5 sm:p-3'
         }`}
       >
         <div
-          className={`relative w-full h-full border-[1.5px] border-[#1E352F]/85 flex flex-col justify-between ${
+          className={`relative w-full h-full border-[1.5px] border-[#1a1a1a]/85 flex flex-col justify-between ${
             large ? 'p-1 sm:p-1.5' : 'p-0.5 sm:p-1'
           }`}
         >
           <div
-            className={`relative w-full h-full border border-[#C8A98E]/80 flex flex-col justify-between ${
+            className={`relative w-full h-full border border-[#1a1a1a]/25 flex flex-col justify-between ${
               large ? 'px-4 py-3 sm:px-10 sm:py-8' : 'px-3 py-2 sm:px-7 sm:py-5'
             }`}
           >
@@ -290,7 +290,7 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
               aria-hidden="true"
               viewBox="0 0 24 24"
               fill="none"
-              className={`pointer-events-none absolute top-1 left-1 sm:top-1.5 sm:left-1.5 text-[#C8A98E] ${
+              className={`pointer-events-none absolute top-1 left-1 sm:top-1.5 sm:left-1.5 text-[#1a1a1a]/65 ${
                 large ? 'w-3.5 h-3.5 sm:w-5 sm:h-5' : 'w-2.5 h-2.5 sm:w-3.5 sm:h-3.5'
               }`}
             >
@@ -300,7 +300,7 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
               aria-hidden="true"
               viewBox="0 0 24 24"
               fill="none"
-              className={`pointer-events-none absolute top-1 right-1 sm:top-1.5 sm:right-1.5 text-[#C8A98E] ${
+              className={`pointer-events-none absolute top-1 right-1 sm:top-1.5 sm:right-1.5 text-[#1a1a1a]/65 ${
                 large ? 'w-3.5 h-3.5 sm:w-5 sm:h-5' : 'w-2.5 h-2.5 sm:w-3.5 sm:h-3.5'
               }`}
             >
@@ -310,7 +310,7 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
               aria-hidden="true"
               viewBox="0 0 24 24"
               fill="none"
-              className={`pointer-events-none absolute bottom-1 left-1 sm:bottom-1.5 sm:left-1.5 text-[#C8A98E] ${
+              className={`pointer-events-none absolute bottom-1 left-1 sm:bottom-1.5 sm:left-1.5 text-[#1a1a1a]/65 ${
                 large ? 'w-3.5 h-3.5 sm:w-5 sm:h-5' : 'w-2.5 h-2.5 sm:w-3.5 sm:h-3.5'
               }`}
             >
@@ -320,7 +320,7 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
               aria-hidden="true"
               viewBox="0 0 24 24"
               fill="none"
-              className={`pointer-events-none absolute bottom-1 right-1 sm:bottom-1.5 sm:right-1.5 text-[#C8A98E] ${
+              className={`pointer-events-none absolute bottom-1 right-1 sm:bottom-1.5 sm:right-1.5 text-[#1a1a1a]/65 ${
                 large ? 'w-3.5 h-3.5 sm:w-5 sm:h-5' : 'w-2.5 h-2.5 sm:w-3.5 sm:h-3.5'
               }`}
             >
@@ -330,19 +330,19 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
             {/* Top Institutional Header */}
             <div className="flex flex-col items-center text-center px-2">
               <span
-                className={`tracking-[0.16em] sm:tracking-[0.22em] uppercase font-medium text-[#1E352F]/75 leading-tight sm:leading-snug ${
+                className={`tracking-[0.16em] sm:tracking-[0.22em] uppercase font-medium text-[#1a1a1a]/75 leading-tight sm:leading-snug ${
                   large ? 'text-[7.5px] sm:text-[11px]' : 'text-[6.5px] sm:text-[9.5px]'
                 }`}
               >
                 {cert.institutionFull}
               </span>
               <div
-                className={`bg-[#C8A98E] ${
+                className={`bg-[#1a1a1a]/30 ${
                   large ? 'w-10 sm:w-16 h-px my-1 sm:my-2' : 'w-8 sm:w-12 h-px my-1 sm:my-1.5'
                 }`}
               />
               <span
-                className={`tracking-[0.18em] sm:tracking-[0.26em] uppercase font-semibold text-[#1E352F] ${
+                className={`tracking-[0.18em] sm:tracking-[0.26em] uppercase font-semibold text-[#111111] ${
                   large ? 'text-[8px] sm:text-xs' : 'text-[7px] sm:text-[10px]'
                 }`}
               >
@@ -353,7 +353,7 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
             {/* Center Formal Body: high-contrast, crisp spacing, zero overlapping clutter */}
             <div className="flex flex-col items-center text-center my-auto px-1 sm:px-2">
               <span
-                className={`italic font-serif text-[#1E352F]/70 ${
+                className={`italic font-serif text-[#1a1a1a]/70 ${
                   large ? 'text-[9.5px] sm:text-sm' : 'text-[8.5px] sm:text-xs'
                 }`}
               >
@@ -361,7 +361,7 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
               </span>
 
               <span
-                className={`font-serif italic font-semibold tracking-tight text-[#1E352F] leading-snug ${
+                className={`font-serif italic font-semibold tracking-tight text-[#0d0d0d] leading-snug ${
                   large ? 'text-base sm:text-3xl mt-0.5 sm:mt-1 mb-0.5 sm:mb-1.5' : 'text-[13.5px] sm:text-[1.45rem] mt-0.5 mb-0.5 sm:mb-1'
                 }`}
               >
@@ -369,7 +369,7 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
               </span>
 
               <span
-                className={`text-[#1E352F]/75 font-normal ${
+                className={`text-[#1a1a1a]/75 font-normal ${
                   large ? 'text-[9px] sm:text-[13px] mb-1.5 sm:mb-3' : 'text-[8px] sm:text-[11.5px] mb-1 sm:mb-2'
                 }`}
               >
@@ -377,7 +377,7 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
               </span>
 
               <span
-                className={`font-display tracking-[0.03em] text-[#1E352F] leading-none ${
+                className={`font-display tracking-[0.03em] text-[#0a0a0a] leading-none ${
                   large ? 'text-xl sm:text-[2.75rem]' : 'text-[1.15rem] sm:text-[2.1rem]'
                 }`}
               >
@@ -385,7 +385,7 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
               </span>
 
               <span
-                className={`text-[#8F6F52] tracking-[0.1em] sm:tracking-[0.14em] uppercase font-medium ${
+                className={`text-[#1a1a1a]/75 tracking-[0.1em] sm:tracking-[0.14em] uppercase font-medium ${
                   large ? 'text-[7.5px] sm:text-[11px] mt-1.5 sm:mt-3' : 'text-[6.5px] sm:text-[9.5px] mt-1 sm:mt-2'
                 }`}
               >
@@ -401,7 +401,7 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
                   viewBox="0 0 90 24"
                   fill="none"
                   aria-hidden="true"
-                  className={`text-[#1E352F]/80 ${large ? 'w-14 h-4 sm:w-24 sm:h-6' : 'w-11 h-3 sm:w-[72px] sm:h-4'}`}
+                  className={`text-[#141414]/80 ${large ? 'w-14 h-4 sm:w-24 sm:h-6' : 'w-11 h-3 sm:w-[72px] sm:h-4'}`}
                 >
                   <path
                     d={SIGNATURE_PATHS_LEFT[cert.signatureVariant]}
@@ -410,9 +410,9 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
                     strokeLinecap="round"
                   />
                 </svg>
-                <div className="w-full max-w-[125px] h-px bg-[#C8A98E] mb-0.5 sm:mb-1" />
+                <div className="w-full max-w-[125px] h-px bg-[#1a1a1a]/45 mb-0.5 sm:mb-1" />
                 <span
-                  className={`tracking-[0.08em] sm:tracking-[0.12em] uppercase text-[#1E352F]/70 truncate max-w-full ${
+                  className={`tracking-[0.08em] sm:tracking-[0.12em] uppercase text-[#1a1a1a]/70 truncate max-w-full ${
                     large ? 'text-[6.5px] sm:text-[9px]' : 'text-[5.5px] sm:text-[8px]'
                   }`}
                 >
@@ -424,16 +424,16 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
               <div className="flex flex-col items-center justify-end">
                 <div className={`relative flex items-center justify-center ${large ? 'w-9 h-10 sm:w-14 sm:h-16' : 'w-7 h-8 sm:w-11 sm:h-12'}`}>
                   <svg viewBox="0 0 56 64" fill="none" aria-hidden="true" className="w-full h-full">
-                    <path d="M20 42 L15 62 L23 56 L27 62 L28 44 Z" fill="#1E352F" />
-                    <path d="M36 42 L41 62 L33 56 L29 62 L28 44 Z" fill="#2A4A41" />
-                    <path d={SEAL_ROSETTE_PATH} fill="#1E352F" />
-                    <circle cx="28" cy="28" r="15.2" stroke="#C8A98E" strokeWidth="1" strokeDasharray="1.8 1.5" />
-                    <circle cx="28" cy="28" r="12.5" stroke="#C8A98E" strokeWidth="0.75" opacity="0.85" />
+                    <path d="M20 42 L15 62 L23 56 L27 62 L28 44 Z" fill="#1a1a1a" />
+                    <path d="M36 42 L41 62 L33 56 L29 62 L28 44 Z" fill="#2c2c2c" />
+                    <path d={SEAL_ROSETTE_PATH} fill="#141414" />
+                    <circle cx="28" cy="28" r="15.2" stroke="#f4f1ea" strokeWidth="0.9" strokeDasharray="1.8 1.5" />
+                    <circle cx="28" cy="28" r="12.5" stroke="#f4f1ea" strokeWidth="0.7" opacity="0.8" />
                     <text
                       x="28"
                       y="30.5"
                       textAnchor="middle"
-                      fill="#FAF8F5"
+                      fill="#ffffff"
                       fontSize={cert.sealLabel.length > 4 ? '6.2' : '7.8'}
                       fontWeight="700"
                       letterSpacing="0.5"
@@ -450,7 +450,7 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
                   viewBox="0 0 90 24"
                   fill="none"
                   aria-hidden="true"
-                  className={`text-[#1E352F]/80 ${large ? 'w-14 h-4 sm:w-24 sm:h-6' : 'w-11 h-3 sm:w-[72px] sm:h-4'}`}
+                  className={`text-[#141414]/80 ${large ? 'w-14 h-4 sm:w-24 sm:h-6' : 'w-11 h-3 sm:w-[72px] sm:h-4'}`}
                 >
                   <path
                     d={SIGNATURE_PATHS_RIGHT[cert.signatureVariant]}
@@ -459,9 +459,9 @@ const RealisticCertificateSheet = memo(function RealisticCertificateSheet({
                     strokeLinecap="round"
                   />
                 </svg>
-                <div className="w-full max-w-[125px] h-px bg-[#C8A98E] mb-0.5 sm:mb-1" />
+                <div className="w-full max-w-[125px] h-px bg-[#1a1a1a]/45 mb-0.5 sm:mb-1" />
                 <span
-                  className={`tracking-[0.08em] sm:tracking-[0.12em] uppercase text-[#1E352F]/70 truncate max-w-full ${
+                  className={`tracking-[0.08em] sm:tracking-[0.12em] uppercase text-[#1a1a1a]/70 truncate max-w-full ${
                     large ? 'text-[6.5px] sm:text-[9px]' : 'text-[5.5px] sm:text-[8px]'
                   }`}
                 >
@@ -593,7 +593,7 @@ function SixthPage({
       ref={sectionRef}
       id="certificates"
       aria-label="Sexta página — Certificados e Formação"
-      className="relative h-[100dvh] w-screen min-w-[100vw] shrink-0 overflow-hidden bg-[#1E352F] flex items-center justify-center px-5 sm:px-10 md:px-14 lg:px-20 pt-3 pb-16 md:pt-0 md:pb-12"
+      className="relative h-[100dvh] w-screen min-w-[100vw] shrink-0 overflow-hidden bg-[#0a0a0a] flex items-center justify-center px-5 sm:px-10 md:px-14 lg:px-20 pt-3 pb-16 md:pt-0 md:pb-12"
     >
       {/* Recedes smoothly into depth as Page 7 (Contato) rises vertically from the bottom */}
       <motion.div
@@ -607,7 +607,7 @@ function SixthPage({
           {/* Top minimal header */}
           <div className="flex items-end justify-between gap-4">
             <div>
-              <span className="text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-[#C8A98E]">
+              <span className="text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-white/45">
                 Formação &amp; Credenciais
               </span>
               <div className="overflow-hidden mt-1 sm:mt-1.5">
@@ -615,14 +615,14 @@ function SixthPage({
                   initial={{ y: '100%', opacity: 0 }}
                   animate={isInView ? { y: '0%', opacity: 1 } : { y: '100%', opacity: 0 }}
                   transition={{ duration: 0.8, ease: FLUID_EASE }}
-                  className="font-display text-2xl sm:text-4xl md:text-5xl tracking-tight text-[#FAF8F5] leading-none"
+                  className="font-display text-2xl sm:text-4xl md:text-5xl tracking-tight text-white leading-none"
                 >
                   CERTIFICADOS
                 </motion.h2>
               </div>
             </div>
 
-            <span className="inline-block text-[10px] tracking-[0.26em] uppercase tabular-nums text-[#C8A98E]/80">
+            <span className="inline-block text-[10px] tracking-[0.26em] uppercase tabular-nums text-white/40">
               {activeItem.number} / {String(CERTIFICATES.length).padStart(2, '0')}
             </span>
           </div>
@@ -693,7 +693,7 @@ function SixthPage({
                       {/* Subtle hover zoom cue on the active front diploma */}
                       {isFront && (
                         <div className="pointer-events-none absolute inset-0 bg-black/0 group-hover:bg-black/[0.06] transition-colors duration-300 flex items-end justify-end p-3">
-                          <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 px-2.5 py-1 rounded-full bg-[#1E352F]/90 text-[#FAF8F5] border border-[#C8A98E]/40 text-[9px] tracking-[0.22em] uppercase">
+                          <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 px-2.5 py-1 rounded-full bg-[#0a0a0a]/85 text-white text-[9px] tracking-[0.22em] uppercase">
                             Ampliar ↗
                           </span>
                         </div>
@@ -719,17 +719,17 @@ function SixthPage({
                   transition={{ duration: 0.48, ease: FLUID_EASE }}
                   className="flex flex-col items-start"
                 >
-                  <span className="text-[10px] sm:text-[11px] tracking-[0.24em] sm:tracking-[0.26em] uppercase text-[#C8A98E]">
+                  <span className="text-[10px] sm:text-[11px] tracking-[0.24em] sm:tracking-[0.26em] uppercase text-white/45">
                     {activeItem.category} · {activeItem.institution}
                   </span>
 
-                  <h3 className="mt-1.5 sm:mt-3 font-display text-2xl sm:text-4xl lg:text-5xl tracking-tight text-[#FAF8F5] leading-[0.95]">
+                  <h3 className="mt-1.5 sm:mt-3 font-display text-2xl sm:text-4xl lg:text-5xl tracking-tight text-white leading-[0.95]">
                     {activeItem.title}
                   </h3>
 
-                  <div className="w-8 h-px bg-[#C8A98E]/55 my-3 sm:my-5" />
+                  <div className="w-8 h-px bg-white/25 my-3 sm:my-5" />
 
-                  <p className="text-xs sm:text-sm text-[#FAF8F5]/75 font-light leading-relaxed max-w-md min-h-[3.25rem] sm:min-h-[4.25rem]">
+                  <p className="text-xs sm:text-sm text-white/65 font-light leading-relaxed max-w-md min-h-[3.25rem] sm:min-h-[4.25rem]">
                     {activeItem.description}
                   </p>
                 </motion.div>
@@ -742,7 +742,7 @@ function SixthPage({
                     type="button"
                     onClick={goPrev}
                     aria-label="Certificado anterior"
-                    className="w-9 h-9 rounded-full border border-[#C8A98E]/35 hover:border-[#C8A98E] text-[#C8A98E] hover:text-[#FAF8F5] flex items-center justify-center transition-colors duration-300"
+                    className="w-9 h-9 rounded-full border border-white/20 hover:border-white/65 text-white/70 hover:text-white flex items-center justify-center transition-colors duration-300"
                   >
                     <svg viewBox="0 0 16 16" fill="none" className="w-3.5 h-3.5" aria-hidden="true">
                       <path
@@ -758,7 +758,7 @@ function SixthPage({
                     type="button"
                     onClick={goNext}
                     aria-label="Próximo certificado"
-                    className="w-9 h-9 rounded-full border border-[#C8A98E]/35 hover:border-[#C8A98E] text-[#C8A98E] hover:text-[#FAF8F5] flex items-center justify-center transition-colors duration-300"
+                    className="w-9 h-9 rounded-full border border-white/20 hover:border-white/65 text-white/70 hover:text-white flex items-center justify-center transition-colors duration-300"
                   >
                     <svg viewBox="0 0 16 16" fill="none" className="w-3.5 h-3.5" aria-hidden="true">
                       <path
@@ -789,7 +789,7 @@ function SixthPage({
                         }}
                         className="relative flex-1 h-5 flex items-center focus:outline-none group"
                       >
-                        <span className="relative block w-full h-[2px] rounded-full bg-[#C8A98E]/20 group-hover:bg-[#C8A98E]/45 overflow-hidden transition-colors">
+                        <span className="relative block w-full h-[2px] rounded-full bg-white/15 group-hover:bg-white/30 overflow-hidden transition-colors">
                           {isActive && (
                             <motion.span
                               key={`cert-bar-${cert.id}-${activeIndex}-${resetKey}-${effectivelyPaused ? 'p' : 'r'}`}
@@ -799,7 +799,7 @@ function SixthPage({
                                 duration: effectivelyPaused ? 0.35 : AUTO_ADVANCE_MS / 1000,
                                 ease: effectivelyPaused ? FLUID_EASE : 'linear',
                               }}
-                              className="absolute inset-0 bg-[#C8A98E] origin-left"
+                              className="absolute inset-0 bg-white origin-left"
                             />
                           )}
                         </span>
@@ -825,7 +825,7 @@ function SixthPage({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: FLUID_EASE }}
             onClick={() => setLightboxItem(null)}
-            className="fixed inset-0 z-50 bg-[#1E352F]/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-10"
+            className="fixed inset-0 z-50 bg-[#0a0a0a]/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-10"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.94, y: 14 }}
@@ -839,7 +839,7 @@ function SixthPage({
                 type="button"
                 onClick={() => setLightboxItem(null)}
                 aria-label="Fechar visualização"
-                className="self-end mb-3 w-8 h-8 rounded-full border border-[#C8A98E]/40 hover:border-[#C8A98E] text-[#C8A98E] hover:text-[#FAF8F5] flex items-center justify-center text-xs transition-colors"
+                className="self-end mb-3 w-8 h-8 rounded-full border border-white/25 hover:border-white text-white/75 hover:text-white flex items-center justify-center text-xs transition-colors"
               >
                 ✕
               </button>

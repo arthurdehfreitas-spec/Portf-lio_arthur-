@@ -170,7 +170,7 @@ export default function HeroIntro({ onRevealHero, onComplete }: HeroIntroProps) 
         initial={{ opacity: 1 }}
         animate={{ opacity: phase === 'zoom' ? 0 : 1 }}
         transition={{ duration: 1.1, ease: FLUID_EASE }}
-        className="absolute inset-0 bg-[#1E352F]"
+        className="absolute inset-0 bg-[#0a0a0a]"
       />
 
       {/* Stationary warm off-white backdrop — NEVER scales/comes forward, softly fades away in place */}
@@ -181,7 +181,7 @@ export default function HeroIntro({ onRevealHero, onComplete }: HeroIntroProps) 
           duration: phase === 'zoom' ? 0.85 : 1.05,
           ease: FLUID_EASE,
         }}
-        className="absolute inset-0 bg-[#FAF8F5]"
+        className="absolute inset-0 bg-[#eceae4]"
       />
 
       {/* Minimalist Pre-Entry Cinema Sound Gate */}
@@ -198,12 +198,12 @@ export default function HeroIntro({ onRevealHero, onComplete }: HeroIntroProps) 
             <button
               type="button"
               onClick={() => handleEnter(true)}
-              className="group inline-flex items-center gap-4 pl-5 pr-7 py-3.5 rounded-full border border-[#C8A98E]/50 bg-[#C8A98E]/[0.08] hover:bg-[#FAF8F5] hover:border-[#FAF8F5] text-[#FAF8F5] hover:text-[#1E352F] transition-all duration-300"
+              className="group inline-flex items-center gap-4 pl-5 pr-7 py-3.5 rounded-full border border-white/25 bg-white/[0.04] hover:bg-white hover:border-white text-white hover:text-[#0a0a0a] transition-all duration-300"
             >
               {/* Animated minimalist 3-bar sound icon (GPU scaleY, zero layout recalc) */}
               <span
                 aria-hidden="true"
-                className="flex items-end justify-center gap-[3px] h-3.5 w-4 text-[#C8A98E] group-hover:text-[#1E352F] transition-colors duration-300"
+                className="flex items-end justify-center gap-[3px] h-3.5 w-4"
               >
                 <motion.span
                   animate={{ scaleY: [0.35, 1, 0.45] }}
@@ -230,7 +230,7 @@ export default function HeroIntro({ onRevealHero, onComplete }: HeroIntroProps) 
             <button
               type="button"
               onClick={() => handleEnter(false)}
-              className="mt-5 text-[10px] tracking-[0.22em] uppercase text-[#C8A98E]/65 hover:text-[#FAF8F5] transition-colors duration-300"
+              className="mt-5 text-[10px] tracking-[0.22em] uppercase text-white/35 hover:text-white/75 transition-colors duration-300"
             >
               Entrar sem som
             </button>
@@ -247,7 +247,7 @@ export default function HeroIntro({ onRevealHero, onComplete }: HeroIntroProps) 
             animate={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
             exit={{ opacity: 0, scale: 1.08, y: -18, filter: 'blur(12px)' }}
             transition={{ duration: 0.95, ease: FLUID_EASE }}
-            className={`absolute z-10 font-display tracking-tight text-[#FAF8F5] leading-none will-change-transform ${WORD_PHASES[phase].sizeClass}`}
+            className={`absolute z-10 font-display tracking-tight text-[#f5f4f0] leading-none will-change-transform ${WORD_PHASES[phase].sizeClass}`}
           >
             {WORD_PHASES[phase].text}
           </motion.span>
@@ -259,17 +259,17 @@ export default function HeroIntro({ onRevealHero, onComplete }: HeroIntroProps) 
         {isGreetingVisible && (
           <motion.div
             key="greeting-stage"
-            initial={{ opacity: 0, scale: 1.55, filter: 'blur(14px)', color: '#1E352F' }}
+            initial={{ opacity: 0, scale: 1.55, filter: 'blur(14px)', color: '#0a0a0a' }}
             animate={
               phase === 'lead'
-                ? { opacity: 1, scale: 1.65, filter: 'blur(0px)', color: '#1E352F' }
+                ? { opacity: 1, scale: 1.65, filter: 'blur(0px)', color: '#0a0a0a' }
                 : phase === 'type'
-                  ? { opacity: 1, scale: 1, filter: 'blur(0px)', color: '#1E352F' }
+                  ? { opacity: 1, scale: 1, filter: 'blur(0px)', color: '#0a0a0a' }
                   : {
                       opacity: 0,
                       scale: 2.15,
                       filter: 'blur(16px)',
-                      color: 'rgba(250, 248, 245, 0.55)',
+                      color: 'rgba(245, 244, 240, 0.55)',
                     }
             }
             transition={

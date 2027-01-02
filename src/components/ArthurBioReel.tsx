@@ -88,10 +88,10 @@ function ArthurBioReel({
       ref={containerRef}
       role="region"
       aria-label="Vídeo de apresentação de Arthur"
-      className="relative w-full max-w-[680px] sm:max-w-[740px] md:max-w-[800px] lg:max-w-[860px] aspect-[4/3] sm:aspect-[16/10] min-h-[290px] sm:min-h-0 max-h-[76dvh] sm:max-h-[82vh] rounded-2xl overflow-hidden bg-[#FAF8F5] text-[#1E352F] select-none ring-1 ring-[#C8A98E]/30"
+      className="relative w-full max-w-[680px] sm:max-w-[740px] md:max-w-[800px] lg:max-w-[860px] aspect-[4/3] sm:aspect-[16/10] min-h-[290px] sm:min-h-0 max-h-[76dvh] sm:max-h-[82vh] rounded-2xl overflow-hidden bg-[#fafafa] text-[#0a0a0a] select-none"
     >
       {/* Subtle top-left editorial label */}
-      <div className="absolute top-4 left-5 sm:top-6 sm:left-7 z-20 text-[10px] tracking-[0.22em] uppercase text-[#9A7A5E] font-medium">
+      <div className="absolute top-4 left-5 sm:top-6 sm:left-7 z-20 text-[10px] tracking-[0.22em] uppercase text-[#0a0a0a]/45 font-medium">
         Sobre mim
       </div>
 
@@ -107,17 +107,17 @@ function ArthurBioReel({
               transition={{ duration: 0.65, ease: FLUID_EASE }}
               className="flex flex-col items-center text-center"
             >
-              <span className="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-[#1E352F]/60 mb-3 font-medium">
+              <span className="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-[#0a0a0a]/55 mb-3 font-medium">
                 Olá, meu nome é
               </span>
-              <h2 className="font-display text-[clamp(3.1rem,9vw,6.8rem)] leading-none tracking-tight text-[#1E352F]">
+              <h2 className="font-display text-[clamp(3.1rem,9vw,6.8rem)] leading-none tracking-tight text-[#0a0a0a]">
                 ARTHUR
               </h2>
               <motion.div
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 0.9, delay: 0.25, ease: FLUID_EASE }}
-                className="w-12 h-px bg-[#C8A98E] mt-5 origin-center"
+                className="w-12 h-px bg-[#0a0a0a]/40 mt-5 origin-center"
               />
             </motion.div>
           )}
@@ -131,10 +131,10 @@ function ArthurBioReel({
               transition={{ duration: 0.65, ease: FLUID_EASE }}
               className="flex flex-col items-center text-center"
             >
-              <span className="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-[#1E352F]/60 mb-2 font-medium">
+              <span className="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-[#0a0a0a]/55 mb-2 font-medium">
                 Tenho
               </span>
-              <h2 className="font-display text-[clamp(2.9rem,8.5vw,6.4rem)] leading-none tracking-tight text-[#1E352F]">
+              <h2 className="font-display text-[clamp(2.9rem,8.5vw,6.4rem)] leading-none tracking-tight text-[#0a0a0a]">
                 19 ANOS
               </h2>
             </motion.div>
@@ -153,25 +153,25 @@ function ArthurBioReel({
               <svg
                 viewBox="0 0 120 20"
                 fill="none"
-                className="w-24 h-4 mb-4 text-[#C8A98E]"
+                className="w-24 h-4 mb-4 text-[#0a0a0a]"
                 aria-hidden="true"
               >
                 <motion.path
                   d="M 4 10 H 34 L 44 3 H 76 L 86 10 H 116"
                   stroke="currentColor"
-                  strokeWidth="1.4"
+                  strokeWidth="1.2"
                   strokeLinecap="round"
-                  initial={{ pathLength: 0, opacity: 0.4 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
+                  initial={{ pathLength: 0, opacity: 0.3 }}
+                  animate={{ pathLength: 1, opacity: 0.7 }}
                   transition={{ duration: 1.1, ease: FLUID_EASE }}
                 />
-                <circle cx="4" cy="10" r="2" fill="currentColor" fillOpacity="0.9" />
-                <circle cx="116" cy="10" r="2" fill="currentColor" fillOpacity="0.9" />
+                <circle cx="4" cy="10" r="2" fill="currentColor" fillOpacity="0.65" />
+                <circle cx="116" cy="10" r="2" fill="currentColor" fillOpacity="0.65" />
               </svg>
-              <span className="text-[11px] sm:text-xs tracking-[0.26em] uppercase text-[#1E352F]/60 mb-2 font-medium">
+              <span className="text-[11px] sm:text-xs tracking-[0.26em] uppercase text-[#0a0a0a]/55 mb-2 font-medium">
                 Formado em
               </span>
-              <h2 className="font-display text-[clamp(2.15rem,5.8vw,4.5rem)] leading-[0.98] tracking-tight text-[#1E352F]">
+              <h2 className="font-display text-[clamp(2.15rem,5.8vw,4.5rem)] leading-[0.98] tracking-tight text-[#0a0a0a]">
                 TÉCNICO EM
                 <br />
                 ELETRÔNICA
@@ -192,23 +192,23 @@ function ArthurBioReel({
               <svg
                 viewBox="0 0 120 22"
                 fill="none"
-                className="w-24 h-4 mb-4 text-[#C8A98E]"
+                className="w-24 h-4 mb-4 text-[#0a0a0a]"
                 aria-hidden="true"
               >
                 <motion.path
                   d="M 4 11 Q 18 2, 32 11 T 60 11 T 88 11 T 116 11"
                   stroke="currentColor"
-                  strokeWidth="1.4"
+                  strokeWidth="1.2"
                   strokeLinecap="round"
-                  initial={{ pathLength: 0, opacity: 0.4 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
+                  initial={{ pathLength: 0, opacity: 0.3 }}
+                  animate={{ pathLength: 1, opacity: 0.7 }}
                   transition={{ duration: 1.1, ease: FLUID_EASE }}
                 />
               </svg>
-              <span className="text-[11px] sm:text-xs tracking-[0.26em] uppercase text-[#1E352F]/60 mb-2 font-medium">
+              <span className="text-[11px] sm:text-xs tracking-[0.26em] uppercase text-[#0a0a0a]/55 mb-2 font-medium">
                 E também em
               </span>
-              <h2 className="font-display text-[clamp(2.05rem,5.8vw,4.5rem)] leading-[0.98] tracking-tight text-[#1E352F]">
+              <h2 className="font-display text-[clamp(2.05rem,5.8vw,4.5rem)] leading-[0.98] tracking-tight text-[#0a0a0a]">
                 TÉCNICO EM
                 <br />
                 ELETROTÉCNICA
@@ -225,10 +225,10 @@ function ArthurBioReel({
               transition={{ duration: 0.65, ease: FLUID_EASE }}
               className="flex flex-col items-center text-center"
             >
-              <span className="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-[#1E352F]/60 mb-2.5 font-medium">
+              <span className="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-[#0a0a0a]/55 mb-2.5 font-medium">
                 Pelo
               </span>
-              <h2 className="font-display text-[clamp(1.95rem,5.5vw,4.3rem)] leading-[0.98] tracking-tight text-[#1E352F]">
+              <h2 className="font-display text-[clamp(1.95rem,5.5vw,4.3rem)] leading-[0.98] tracking-tight text-[#0a0a0a]">
                 INSTITUTO FEDERAL
                 <br />
                 DE TUPÃ
@@ -237,9 +237,9 @@ function ArthurBioReel({
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 0.85, delay: 0.2, ease: FLUID_EASE }}
-                className="w-10 h-px bg-[#C8A98E] my-4 origin-center"
+                className="w-10 h-px bg-[#0a0a0a]/35 my-4 origin-center"
               />
-              <span className="text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-[#9A7A5E] font-medium">
+              <span className="text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-[#0a0a0a]/50">
                 IFSP · Câmpus Tupã
               </span>
             </motion.div>

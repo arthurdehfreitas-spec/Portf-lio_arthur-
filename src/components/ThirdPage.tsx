@@ -35,7 +35,7 @@ const SPECIALTIES: Specialty[] = [
       <svg
         viewBox="0 0 220 72"
         fill="none"
-        className="w-48 sm:w-56 h-16 text-[#1E352F]"
+        className="w-48 sm:w-56 h-16 text-[#0a0a0a]"
         aria-hidden="true"
       >
         <line x1="12" y1="60" x2="208" y2="60" stroke="currentColor" strokeOpacity="0.16" />
@@ -82,7 +82,7 @@ const SPECIALTIES: Specialty[] = [
       <svg
         viewBox="0 0 220 72"
         fill="none"
-        className="w-48 sm:w-56 h-16 text-[#1E352F]"
+        className="w-48 sm:w-56 h-16 text-[#0a0a0a]"
         aria-hidden="true"
       >
         <motion.circle
@@ -137,7 +137,7 @@ const SPECIALTIES: Specialty[] = [
       <svg
         viewBox="0 0 220 72"
         fill="none"
-        className="w-48 sm:w-56 h-16 text-[#1E352F]"
+        className="w-48 sm:w-56 h-16 text-[#0a0a0a]"
         aria-hidden="true"
       >
         <rect
@@ -213,7 +213,7 @@ const SPECIALTIES: Specialty[] = [
       <svg
         viewBox="0 0 220 72"
         fill="none"
-        className="w-48 sm:w-56 h-16 text-[#1E352F]"
+        className="w-48 sm:w-56 h-16 text-[#0a0a0a]"
         aria-hidden="true"
       >
         {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((bar) => (
@@ -253,7 +253,7 @@ const SPECIALTIES: Specialty[] = [
       <svg
         viewBox="0 0 220 72"
         fill="none"
-        className="w-48 sm:w-56 h-16 text-[#1E352F]"
+        className="w-48 sm:w-56 h-16 text-[#0a0a0a]"
         aria-hidden="true"
       >
         {[-1, 0, 1].map((offset) => (
@@ -361,10 +361,10 @@ function ThirdPage({
           onMouseLeave={() => setIsHoverPaused(false)}
         >
           <div className="mb-2.5 sm:mb-4 md:mb-6 lg:mb-8">
-            <span className="text-[10px] sm:text-[11px] tracking-[0.26em] uppercase text-[#C8A98E]">
+            <span className="text-[10px] sm:text-[11px] tracking-[0.26em] uppercase text-white/45">
               O que eu faço
             </span>
-            <div className="w-6 h-px bg-[#C8A98E]/50 mt-1.5 sm:mt-2" />
+            <div className="w-6 h-px bg-white/25 mt-1.5 sm:mt-2" />
           </div>
 
           <div role="tablist" aria-label="Especialidades" className="flex flex-col">
@@ -382,12 +382,12 @@ function ThirdPage({
                     setActiveIndex(idx);
                     onUserInteract?.();
                   }}
-                  className="relative group flex items-baseline justify-between gap-3 py-1.5 sm:py-2.5 md:py-3 lg:py-4 border-t border-[#C8A98E]/20 last:border-b text-left transition-colors"
+                  className="relative group flex items-baseline justify-between gap-3 py-1.5 sm:py-2.5 md:py-3 lg:py-4 border-t border-white/10 last:border-b text-left transition-colors"
                 >
                   <div className="flex items-baseline gap-2.5 sm:gap-3 lg:gap-4">
                     <span
                       className={`text-[10px] sm:text-[11px] tracking-[0.2em] tabular-nums transition-colors duration-300 ${
-                        isActive ? 'text-[#C8A98E]' : 'text-[#C8A98E]/35 group-hover:text-[#C8A98E]/70'
+                        isActive ? 'text-white/80' : 'text-white/25 group-hover:text-white/50'
                       }`}
                     >
                       {item.number}
@@ -395,8 +395,8 @@ function ThirdPage({
                     <span
                       className={`font-display text-xl sm:text-3xl md:text-[1.95rem] lg:text-[2.6rem] leading-none tracking-tight transition-all duration-300 ${
                         isActive
-                          ? 'text-[#FAF8F5] translate-x-1.5'
-                          : 'text-[#FAF8F5]/35 group-hover:text-[#FAF8F5]/80'
+                          ? 'text-white translate-x-1.5'
+                          : 'text-white/35 group-hover:text-white/75'
                       }`}
                     >
                       {item.title}
@@ -407,8 +407,8 @@ function ThirdPage({
                     aria-hidden="true"
                     className={`text-sm transition-all duration-300 ${
                       isActive
-                        ? 'text-[#C8A98E] opacity-100 translate-x-0'
-                        : 'text-[#C8A98E]/35 opacity-0 -translate-x-2 group-hover:opacity-70 group-hover:translate-x-0'
+                        ? 'text-white opacity-100 translate-x-0'
+                        : 'text-white/30 opacity-0 -translate-x-2 group-hover:opacity-60 group-hover:translate-x-0'
                     }`}
                   >
                     →
@@ -422,7 +422,7 @@ function ThirdPage({
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
                       transition={{ duration: AUTO_ADVANCE_MS / 1000, ease: 'linear' }}
-                      className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-[#C8A98E] origin-left"
+                      className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-white/55 origin-left"
                     />
                   )}
                 </button>
@@ -430,12 +430,12 @@ function ThirdPage({
             })}
           </div>
 
-          <p className="mt-4 lg:mt-5 text-[10px] lg:text-[11px] tracking-[0.18em] uppercase text-[#C8A98E]/50 hidden md:block">
+          <p className="mt-4 lg:mt-5 text-[10px] lg:text-[11px] tracking-[0.18em] uppercase text-white/30 hidden md:block">
             Passe o mouse ou clique para alternar o palco
           </p>
         </div>
 
-        {/* Right column: minimalist warm ivory interactive video/motion stage matching Page 2 */}
+        {/* Right column: minimalist white interactive video/motion stage matching Page 2 */}
         <motion.div
           style={{ scale: stageScale }}
           className="md:col-span-7 flex justify-center md:justify-end origin-center will-change-transform"
@@ -443,12 +443,12 @@ function ThirdPage({
           <div
             role="tabpanel"
             aria-label={activeSpecialty.title}
-            className="relative w-full max-w-[680px] min-h-[248px] sm:min-h-0 sm:aspect-[16/10] max-h-[52dvh] sm:max-h-[62vh] md:max-h-[66vh] rounded-2xl overflow-hidden bg-[#FAF8F5] text-[#1E352F] ring-1 ring-[#C8A98E]/30 select-none flex items-center"
+            className="relative w-full max-w-[680px] min-h-[248px] sm:min-h-0 sm:aspect-[16/10] max-h-[52dvh] sm:max-h-[62vh] md:max-h-[66vh] rounded-2xl overflow-hidden bg-[#fafafa] text-[#0a0a0a] select-none flex items-center"
           >
             {/* Subtle top-left editorial tag */}
-            <div className="absolute top-3.5 left-4 sm:top-5 sm:left-6 lg:top-6 lg:left-7 z-20 flex items-center gap-2 sm:gap-2.5 text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-[#9A7A5E] font-medium">
+            <div className="absolute top-3.5 left-4 sm:top-5 sm:left-6 lg:top-6 lg:left-7 z-20 flex items-center gap-2 sm:gap-2.5 text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-[#0a0a0a]/45 font-medium">
               <span className="tabular-nums">{activeSpecialty.number}</span>
-              <span className="w-3 h-px bg-[#C8A98E]" />
+              <span className="w-3 h-px bg-[#0a0a0a]/25" />
               <span className="truncate max-w-[200px] sm:max-w-none">{activeSpecialty.title}</span>
             </div>
 
@@ -476,11 +476,11 @@ function ThirdPage({
                       {activeSpecialty.visual}
                     </div>
 
-                    <h2 className="font-display text-[clamp(1.65rem,4vw,3.9rem)] leading-[0.96] tracking-tight text-[#1E352F]">
+                    <h2 className="font-display text-[clamp(1.65rem,4vw,3.9rem)] leading-[0.96] tracking-tight text-[#0a0a0a]">
                       {activeSpecialty.headline}
                     </h2>
 
-                    <p className="mt-2 sm:mt-3 lg:mt-4 text-[11px] sm:text-sm text-[#1E352F]/70 max-w-md font-light leading-relaxed">
+                    <p className="mt-2 sm:mt-3 lg:mt-4 text-[11px] sm:text-sm text-[#0a0a0a]/65 max-w-md font-light leading-relaxed">
                       {activeSpecialty.summary}
                     </p>
 
@@ -488,7 +488,7 @@ function ThirdPage({
                       {activeSpecialty.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] tracking-[0.16em] uppercase text-[#1E352F]/85 bg-[#C8A98E]/20 border border-[#C8A98E]/35"
+                          className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] tracking-[0.16em] uppercase text-[#0a0a0a]/70 bg-[#0a0a0a]/[0.06]"
                         >
                           {tag}
                         </span>

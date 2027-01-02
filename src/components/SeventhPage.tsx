@@ -86,7 +86,7 @@ function SeventhPage({
       aria-label="Sétima página — Contato"
       aria-hidden={!isVisible}
       style={{ y: sheetY }}
-      className={`fixed inset-0 z-20 h-[100dvh] w-screen overflow-hidden bg-[#1E352F] flex items-center justify-center px-5 sm:px-10 md:px-14 lg:px-20 pb-20 md:pb-14 will-change-transform ${
+      className={`fixed inset-0 z-20 h-[100dvh] w-screen overflow-hidden bg-[#0a0a0a] flex items-center justify-center px-5 sm:px-10 md:px-14 lg:px-20 pb-20 md:pb-14 will-change-transform ${
         isVisible ? 'pointer-events-auto' : 'pointer-events-none'
       }`}
     >
@@ -94,7 +94,7 @@ function SeventhPage({
       <motion.div
         aria-hidden="true"
         style={{ opacity: topHairlineOpacity }}
-        className="pointer-events-none absolute top-0 inset-x-0 h-px bg-[#C8A98E]"
+        className="pointer-events-none absolute top-0 inset-x-0 h-px bg-white"
       />
 
       <div className="w-full max-w-5xl grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 md:gap-12 lg:gap-16 items-center">
@@ -103,18 +103,18 @@ function SeventhPage({
           style={{ y: leftColumnY, opacity: leftColumnOpacity }}
           className="md:col-span-5 flex flex-col items-start will-change-transform"
         >
-          <span className="text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-[#C8A98E]">
+          <span className="text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-white/45">
             Contato
           </span>
-          <div className="w-6 h-px bg-[#C8A98E]/55 mt-2 mb-3.5 sm:mb-5 md:mb-6" />
+          <div className="w-6 h-px bg-white/25 mt-2 mb-3.5 sm:mb-5 md:mb-6" />
 
-          <h2 className="font-display text-[clamp(2.65rem,6.8vw,6.2rem)] leading-[0.9] tracking-tight text-[#FAF8F5]">
+          <h2 className="font-display text-[clamp(2.65rem,6.8vw,6.2rem)] leading-[0.9] tracking-tight text-white">
             VAMOS
             <br />
-            <span className="text-[#C8A98E]">CONVERSAR.</span>
+            CONVERSAR.
           </h2>
 
-          <p className="mt-3 sm:mt-4 md:mt-5 text-xs sm:text-sm text-[#FAF8F5]/65 font-light leading-relaxed max-w-xs">
+          <p className="mt-3 sm:mt-4 md:mt-5 text-xs sm:text-sm text-white/50 font-light leading-relaxed max-w-xs">
             Arthur · Marketing e Design · Tupã, SP
           </p>
 
@@ -122,9 +122,9 @@ function SeventhPage({
             <button
               type="button"
               onClick={onReplayMovie}
-              className="group mt-5 sm:mt-7 md:mt-9 inline-flex items-center gap-3 text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-[#C8A98E]/85 hover:text-[#FAF8F5] transition-colors duration-300"
+              className="group mt-5 sm:mt-7 md:mt-9 inline-flex items-center gap-3 text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-white/50 hover:text-white transition-colors duration-300"
             >
-              <span className="w-8 h-8 rounded-full border border-[#C8A98E]/40 group-hover:border-[#C8A98E] text-[#C8A98E] flex items-center justify-center transition-colors duration-300">
+              <span className="w-8 h-8 rounded-full border border-white/20 group-hover:border-white/60 flex items-center justify-center transition-colors duration-300">
                 <svg
                   viewBox="0 0 16 16"
                   fill="none"
@@ -151,16 +151,16 @@ function SeventhPage({
           className="md:col-span-7 flex flex-col will-change-transform"
           onClick={() => onUserInteract?.()}
         >
-          <div className="border-b border-[#C8A98E]/20">
+          <div className="border-b border-white/10">
           {CONTACT_CHANNELS.map((channel) => {
             const isLinked = Boolean(channel.href);
             const rowContent = (
-              <div className="group flex items-center justify-between gap-3 sm:gap-4 py-3 sm:py-4 md:py-5 border-t border-[#C8A98E]/20 last:border-b transition-colors">
+              <div className="group flex items-center justify-between gap-3 sm:gap-4 py-3 sm:py-4 md:py-5 border-t border-white/10 last:border-b transition-colors">
                 <div className="flex items-baseline gap-2.5 sm:gap-4 shrink-0">
-                  <span className="text-[10px] sm:text-[11px] tracking-[0.2em] tabular-nums text-[#C8A98E]/65 group-hover:text-[#C8A98E] transition-colors duration-300">
+                  <span className="text-[10px] sm:text-[11px] tracking-[0.2em] tabular-nums text-white/30 group-hover:text-white/70 transition-colors duration-300">
                     {channel.number}
                   </span>
-                  <span className="font-display text-xl sm:text-3xl md:text-[2.1rem] leading-none tracking-tight text-[#FAF8F5]/85 group-hover:text-[#FAF8F5] group-hover:translate-x-1 transition-all duration-300">
+                  <span className="font-display text-xl sm:text-3xl md:text-[2.1rem] leading-none tracking-tight text-white/75 group-hover:text-white group-hover:translate-x-1 transition-all duration-300">
                     {channel.label}
                   </span>
                 </div>
@@ -169,8 +169,8 @@ function SeventhPage({
                   <span
                     className={`text-[11px] sm:text-xs tracking-[0.04em] sm:tracking-[0.06em] truncate transition-colors duration-300 ${
                       isLinked
-                        ? 'text-[#C8A98E]/85 group-hover:text-[#FAF8F5]'
-                        : 'text-[#FAF8F5]/35 group-hover:text-[#C8A98E]'
+                        ? 'text-white/65 group-hover:text-white'
+                        : 'text-white/35 group-hover:text-white/65'
                     }`}
                   >
                     {copiedId === channel.id ? 'Copiado!' : channel.value}
@@ -178,7 +178,7 @@ function SeventhPage({
 
                   <span
                     aria-hidden="true"
-                    className="text-xs text-[#C8A98E]/70 group-hover:text-[#C8A98E] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0"
+                    className="text-xs text-white/30 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0"
                   >
                     ↗
                   </span>
@@ -194,7 +194,7 @@ function SeventhPage({
                   target={channel.href.startsWith('http') ? '_blank' : undefined}
                   rel={channel.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   onClick={() => handleCopy(channel)}
-                  className="block border-t border-[#C8A98E]/20 last:border-b focus:outline-none [&>div]:border-0"
+                  className="block border-t border-white/10 last:border-b focus:outline-none [&>div]:border-0"
                 >
                   {rowContent}
                 </a>
@@ -204,7 +204,7 @@ function SeventhPage({
             return (
               <div
                 key={channel.id}
-                className="border-t border-[#C8A98E]/20 [&>div]:border-0 cursor-default"
+                className="border-t border-white/10 [&>div]:border-0 cursor-default"
               >
                 {rowContent}
               </div>
@@ -212,7 +212,7 @@ function SeventhPage({
           })}
           </div>
 
-          <p className="mt-4 text-[10px] tracking-[0.2em] uppercase text-[#C8A98E]/55">
+          <p className="mt-4 text-[10px] tracking-[0.2em] uppercase text-white/30">
             Disponível para novos projetos e oportunidades
           </p>
         </motion.div>

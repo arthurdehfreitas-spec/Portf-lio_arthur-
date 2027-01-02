@@ -54,9 +54,9 @@ function Hero({
             className="origin-left will-change-transform"
           >
             <h1 className="font-display leading-none tracking-tighter text-[15vw] sm:text-[12vw] md:text-hero">
-              <span className="block text-[#C8A98E]">TECNOLOGIA</span>
-              <span className="block text-[#FAF8F5]">MARKETING</span>
-              <span className="block text-[#FAF8F5]">E DESIGN</span>
+              <span className="block text-white">TECNOLOGIA</span>
+              <span className="block text-white">MARKETING</span>
+              <span className="block text-white">E DESIGN</span>
             </h1>
           </motion.div>
 
@@ -81,9 +81,9 @@ function Hero({
               type="button"
               onClick={onStartMovie}
               disabled={!heroVisible}
-              className="group inline-flex items-center gap-3.5 pl-4 pr-6 py-3 rounded-full border border-[#C8A98E]/50 bg-[#C8A98E]/[0.08] hover:bg-[#FAF8F5] hover:border-[#FAF8F5] text-[#FAF8F5] hover:text-[#1E352F] transition-all duration-300"
+              className="group inline-flex items-center gap-3.5 pl-4 pr-6 py-3 rounded-full border border-white/25 bg-white/[0.05] hover:bg-white hover:border-white text-white hover:text-[#0a0a0a] transition-all duration-300"
             >
-              <span className="w-7 h-7 rounded-full bg-[#C8A98E] text-[#1E352F] group-hover:bg-[#1E352F] group-hover:text-[#C8A98E] flex items-center justify-center transition-colors duration-300">
+              <span className="w-7 h-7 rounded-full bg-white text-[#0a0a0a] group-hover:bg-[#0a0a0a] group-hover:text-white flex items-center justify-center transition-colors duration-300">
                 <svg
                   viewBox="0 0 16 16"
                   fill="currentColor"
@@ -102,7 +102,7 @@ function Hero({
               type="button"
               onClick={onStartExplore}
               disabled={!heroVisible}
-              className="group inline-flex items-center gap-2 px-4 py-2 rounded-full text-[11px] tracking-[0.22em] uppercase text-[#C8A98E]/80 hover:text-[#FAF8F5] transition-colors duration-300"
+              className="group inline-flex items-center gap-2 px-4 py-2 rounded-full text-[11px] tracking-[0.22em] uppercase text-white/55 hover:text-white transition-colors duration-300"
             >
               <span>Role para explorar</span>
               <span
